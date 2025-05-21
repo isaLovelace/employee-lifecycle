@@ -1,6 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {CommonModule} from "@angular/common";
 import {Employee} from "../models/employee";
+import {EmployeeService} from "../services/employee.service";
 
 @Component({
   selector: 'app-employee-list',
@@ -9,27 +10,23 @@ import {Employee} from "../models/employee";
   templateUrl: './employee-list.component.html',
   styleUrl: './employee-list.component.css'
 })
-export class EmployeeListComponent implements OnInit{
+export class EmployeeListComponent implements OnInit {
 
-  employees: Employee[] = [];
+    employees: Employee[] = [];
 
-  constructor() {}
+    constructor(private employeeService: EmployeeService) {
+    }
 
-  ngOnInit(): void {
+    ngOnInit(): void {
+        this.getEmployees();
+    }
 
-    this.employees = [{
-      id: 1,
-      firstName: 'Catia',
-      lastName: 'Smith',
-      emailId: 'alice@example.com'
-    },
-    {
-      id : 2,
-      firstName: 'Bob',
-      lastName: 'Jones',
-      emailId: 'bob@example.com'
-    }];
-
-  }
-
+    private getEmployees() {
+        return this.employeeService.getEmployeeList().subscribe(data => {
+            this.employees = data;
+        })
+    }
 }
+
+
+
