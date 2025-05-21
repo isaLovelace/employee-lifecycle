@@ -10,10 +10,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/v1/")
-@RequiredArgsConstructor
+//@RequiredArgsConstructor --> is not injecting what is happen?
 public class EmployeeController {
 
-	private EmployeeRepository employeeRepository;
+	private final EmployeeRepository employeeRepository;
+	public EmployeeController(EmployeeRepository employeeRepository) {
+		this.employeeRepository = employeeRepository;
+	}
 
 	@GetMapping("employees")
 	public List<Employee> getAllEmployees() {
