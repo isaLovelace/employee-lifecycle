@@ -1,1 +1,12 @@
+.header-bar {
+  background-color: lightsteelblue;
+  color: white;
+  padding: 12px 24px;
+  text-align: center;
+}
+
+.header-title {
+  font-size: 44px;
+  font-weight: 600;
+}
 

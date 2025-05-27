@@ -1,17 +1,74 @@
-<h2>Employee List</h2>
-<table class = "table table-striped">
+<div class="d-flex justify-content-between align-items-stretch flex-wrap mb-3">
+  <div class="header-bar p-3 rounded border">
+    <form class="d-flex flex-wrap align-items-center gap-3 mb-0">
+
+      <!-- Status -->
+      <div class="d-flex align-items-center me-2">
+        <label for="status" class="me-2 mb-0 fw-bold">Filter by Status:</label>
+        <select id="status" class="form-select w-auto" name="status">
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+
+      <!-- Office -->
+      <div class="d-flex align-items-center me-2">
+        <label for="office" class="me-2 mb-0 fw-bold">Filter by Office:</label>
+        <select id="office" class="form-select w-auto" name="office">
+          <option value="">All</option>
+          <option value="Lisboa">Lisboa</option>
+          <option value="Porto">Porto</option>
+          <option value="Coimbra">Coimbra</option>
+        </select>
+      </div>
+
+      <!-- Department -->
+      <div class="d-flex align-items-center me-2">
+        <label for="department" class="me-2 mb-0 fw-bold">Filter by Department:</label>
+        <select id="department" class="form-select w-auto" name="department">
+          <option value="">All</option>
+          <option value="IT">IT</option>
+          <option value="HR">HR</option>
+          <option value="Finance">Finance</option>
+        </select>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="ms-3">
+        <button type="button" class="filter-button me-2">Clear</button>
+        <button type="submit" class="filter-button">Apply</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="top-margin d-flex align-items-center">
+    <button class="blue-button add-button">+ Add Employee</button>
+  </div>
+
+</div>
+
+<table class="table custom-table table-striped">
   <thead>
-    <tr>
-      <th> First Name </th>
-      <th> Last Name </th>
-      <th> Email Id </th>
-    </tr>
+  <tr>
+    <th> First Name</th>
+    <th> Last Name</th>
+    <th> Actions</th>
+  </tr>
   </thead>
   <tbody>
-    <tr *ngFor="let employee of employees">
-      <td> {{employee.firstName}}</td>
-      <td> {{employee.lastName}}</td>
-      <td> {{employee.emailId}}</td>
-    </tr>
+  <tr *ngFor="let employee of employees">
+    <td> {{employee.firstName}}</td>
+    <td> {{employee.lastName}}</td>
+    <td>
+      <!-- Details Button -->
+      <button class="blue-button btn btn-sm me-2" (click)="viewEmployee(employee.id)">
+        <i class="bi bi-eye"></i>
+      </button>
+      <!-- Delete Button-->
+      <button class="btn btn-danger btn-sm" (click)="deleteEmployee(employee.id)">
+        <i class="bi bi-trash"></i>
+      </button>
+    </td>
+  </tr>
   </tbody>
 </table>

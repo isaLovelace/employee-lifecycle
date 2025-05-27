@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {CommonModule} from "@angular/common";
 import {Employee} from "../models/employee";
 import {EmployeeService} from "../services/employee.service";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'app-employee-list',
@@ -12,20 +13,32 @@ import {EmployeeService} from "../services/employee.service";
 })
 export class EmployeeListComponent implements OnInit {
 
-    employees: Employee[] = [];
+  employees: Employee[] = [];
 
-    constructor(private employeeService: EmployeeService) {
-    }
+  constructor(
+    private employeeService: EmployeeService,
+    private router: Router) {
+  }
 
-    ngOnInit(): void {
-        this.getEmployees();
-    }
+  ngOnInit(): void {
+    this.getEmployees();
+  }
 
-    private getEmployees() {
-        return this.employeeService.getEmployeeList().subscribe(data => {
-            this.employees = data;
-        })
-    }
+  viewEmployee(id: number) {
+    this.router.navigate(['employee-details', id]);
+  }
+
+  deleteEmployee(id: number): void {
+    this.employeeService.deleteEmployee(id).subscribe(() => {
+      this.getEmployees();
+    })
+  }
+
+  private getEmployees() {
+    return this.employeeService.getEmployeeActiveList().subscribe(data => {
+      this.employees = data;
+    })
+  }
 }
 
 
