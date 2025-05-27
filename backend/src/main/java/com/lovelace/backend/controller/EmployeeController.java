@@ -1,25 +1,43 @@
 package com.lovelace.backend.controller;
 
-import com.lovelace.backend.model.Employee;
-import com.lovelace.backend.repository.EmployeeRepository;
-import java.util.List;
+import com.lovelace.backend.dto.EmployeeRequestDTO;
+import com.lovelace.backend.dto.EmployeeResponseDTO;
+import com.lovelace.backend.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/")
-//@RequiredArgsConstructor --> is not injecting what is happen?
+@RequestMapping("/api/v1/employees")
+@RequiredArgsConstructor
 public class EmployeeController {
 
-	private final EmployeeRepository employeeRepository;
-	public EmployeeController(EmployeeRepository employeeRepository) {
-		this.employeeRepository = employeeRepository;
+	private final EmployeeService service;
+
+	@GetMapping
+	public List<EmployeeResponseDTO> getAllActiveEmployees() {
+		return service.getAllActiveEmployees();
 	}
 
-	@GetMapping("employees")
-	public List<Employee> getAllEmployees() {
-		return employeeRepository.findAll();
+	@GetMapping("/inactive")
+	public List<EmployeeResponseDTO> getAllInactiveEmployees() {
+		return service.getAllInactiveEmployees();
+	}
+
+	@PostMapping
+	public EmployeeResponseDTO createEmployee(@RequestBody EmployeeRequestDTO employeeRequestDTO) {
+		return service.createEmployee(employeeRequestDTO);
+	}
+
+	@PutMapping("/{id}")
+	public EmployeeResponseDTO updateEmployee(@PathVariable Long id,
+											  @RequestBody EmployeeRequestDTO employeeRequestDTO) {
+		return service.updateEmployee(id,employeeRequestDTO);
+	}
+
+	@DeleteMapping("/{id}")
+	public void deleteEmployee(@PathVariable Long id) {
+		service.softDeleteEmployee(id);
 	}
 }
