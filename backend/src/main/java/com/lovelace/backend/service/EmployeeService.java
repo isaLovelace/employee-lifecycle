@@ -2,9 +2,10 @@ package com.lovelace.backend.service;
 
 import com.lovelace.backend.dto.EmployeeRequestDTO;
 import com.lovelace.backend.dto.EmployeeResponseDTO;
+import com.lovelace.backend.enums.EmployeeStatus;
 import com.lovelace.backend.exception.ResourceNotFoundException;
 import com.lovelace.backend.mapper.EmployeeMapper;
-import com.lovelace.backend.model.Employee;
+import com.lovelace.backend.entities.Employee;
 import com.lovelace.backend.repository.EmployeeRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -57,8 +58,8 @@ public class EmployeeService {
     public void softDeleteEmployee(final Long id) {
         Employee employee = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Employee not Found"));
 
-        employee.setDeleted(true);
-        employee.setDeletedAt(LocalDateTime.now());
+        employee.setStatus(EmployeeStatus.TERMINATED);
+        employee.setStatusChangeAt(LocalDateTime.now());
 
         repository.save(employee);
     }

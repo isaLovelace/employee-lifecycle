@@ -1,5 +1,6 @@
-package com.lovelace.backend.model;
+package com.lovelace.backend.entities;
 
+import com.lovelace.backend.enums.EmployeeStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -28,8 +29,16 @@ public class Employee {
 	private String emailId;
 
 	@Column(nullable = false)
-	private boolean deleted = false;
+	private EmployeeStatus status = EmployeeStatus.ACTIVE;
 
 	@Column
-	private LocalDateTime deletedAt;
+	private LocalDateTime statusChangeAt;
+
+	@ManyToOne(fetch = FetchType.LAZY,  optional = false)
+	@JoinColumn(name = "department_id", nullable = false)
+	private Department department;
+
+	@ManyToOne(fetch = FetchType.LAZY,  optional = false)
+	@JoinColumn(name = "office_id", nullable = false)
+	private Office office;
 }
