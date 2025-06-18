@@ -1,0 +1,21 @@
+.header-bar {
+    max-width: 100%;
+    margin: 60px 0 30px;
+    background-color: lightsteelblue;
+    color: white;
+}
+
+.filter-button {
+    background-color: white;
+    color: lightsteelblue;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 16px;
+}
+
+ng-select {
+    max-width: 250px;
+    max-height: 32px;
+}
+

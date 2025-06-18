@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -22,20 +23,8 @@ public class EmployeeService {
     private final EmployeeRepository repository;
     private final EmployeeMapper mapper;
 
-    @Transactional(readOnly = true)
     public List<EmployeeResponseDTO> getAllActiveEmployees(){
-
-        return repository.findByDeletedFalse().stream()
-                .map(mapper::toDTO)
-                .toList();
-    }
-
-    @Transactional(readOnly = true)
-    public List<EmployeeResponseDTO> getAllInactiveEmployees(){
-
-        return repository.findByDeletedTrue().stream()
-                .map(mapper::toDTO)
-                .toList();
+        return Collections.emptyList();
     }
 
 

@@ -16,14 +16,12 @@ public class EmployeeController {
 	private final EmployeeService service;
 
 	@GetMapping
-	public List<EmployeeResponseDTO> getAllActiveEmployees() {
-		return service.getAllActiveEmployees();
+	public List<EmployeeResponseDTO> getFilteredEmployees(@RequestParam(required = false) String status,
+														  @RequestParam(required = false) String office,
+														  @RequestParam(required = false) String department) {
+		return service.getAllActiveEmployees(); //TODO  CHANGED
 	}
 
-	@GetMapping("/inactive")
-	public List<EmployeeResponseDTO> getAllInactiveEmployees() {
-		return service.getAllInactiveEmployees();
-	}
 
 	@PostMapping
 	public EmployeeResponseDTO createEmployee(@RequestBody EmployeeRequestDTO employeeRequestDTO) {

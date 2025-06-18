@@ -28,6 +28,7 @@ public class Employee {
 	@Column(name="email_id", nullable = false, unique = true)
 	private String emailId;
 
+	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
 	private EmployeeStatus status = EmployeeStatus.ACTIVE;
 
