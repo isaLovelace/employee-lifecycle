@@ -1,5 +1,5 @@
 <div class="header-bar p-3 rounded border">
-    <form class="d-flex flex-wrap align-items-center gap-3 mb-0" (ngSubmit)="applyFilters()">
+    <form class="d-flex flex-nowrap align-items-center gap-3 mb-0" (ngSubmit)="applyFilters()">
 
         <!-- Status -->
         <div class="d-flex align-items-center me-2">
@@ -14,11 +14,12 @@
                     [clearable]="false"
                     [closeOnSelect]="false"
                     name="statuses"
-                    placeholder="All Statuses"
+                    placeholder="Choose Status"
                     class="w-auto">
                 <ng-template ng-multi-label-tmp let-items="items">
                     <span *ngIf="items.length === statusOptions.length">All</span>
-                    <span *ngIf="items.length && items.length < statusOptions.length">{{ items.length }} selected</span>
+                    <span *ngIf="items.length === 1">{{ items[0].label }}</span>
+                    <span *ngIf="items.length > 1 && items.length < statusOptions.length">{{ items.length }} selected</span>
                     <span *ngIf="!items.length">None</span>
                 </ng-template>
             </ng-select>
