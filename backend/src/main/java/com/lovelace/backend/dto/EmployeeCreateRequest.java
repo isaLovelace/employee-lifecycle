@@ -18,7 +18,6 @@ public class EmployeeRequestDTO {
     private String lastName;
     private String emailId;
     private EmployeeStatus status;
-    private LocalDateTime statusChangeAt;
     private Long departmentId;
     private Long officeId;
 }

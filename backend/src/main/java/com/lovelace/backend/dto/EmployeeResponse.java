@@ -20,6 +20,6 @@ public class EmployeeResponseDTO {
     private String emailId;
     private EmployeeStatus status;
     private LocalDateTime statusChangeAt;
-    private DepartmentDTO department;
-    private OfficeDTO office;
+    private DepartmentResponse department;
+    private OfficeResponse office;
 }
