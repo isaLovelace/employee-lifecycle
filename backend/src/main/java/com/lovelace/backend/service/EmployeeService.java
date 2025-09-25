@@ -1,19 +1,19 @@
 package com.lovelace.backend.service;
 
-import com.lovelace.backend.dto.EmployeeRequestDTO;
-import com.lovelace.backend.dto.EmployeeResponseDTO;
+import com.lovelace.backend.dto.EmployeeCreateRequest;
+import com.lovelace.backend.dto.EmployeeResponse;
 import com.lovelace.backend.enums.EmployeeStatus;
 import com.lovelace.backend.exception.ResourceNotFoundException;
 import com.lovelace.backend.mapper.EmployeeMapper;
 import com.lovelace.backend.entities.Employee;
 import com.lovelace.backend.repository.EmployeeRepository;
 
+import com.lovelace.backend.utils.EmployeeSpecs;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
-import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -23,23 +23,38 @@ public class EmployeeService {
     private final EmployeeRepository repository;
     private final EmployeeMapper mapper;
 
-    public List<EmployeeResponseDTO> getAllActiveEmployees(){
-        return Collections.emptyList();
+    public List<EmployeeResponse> searchEmployees(final EmployeeStatus status, final Long officeId, final Long departmentId){
+
+      Specification<Employee> spec = Specification.where(null);
+
+      if (status != null) {
+        spec = spec.and(EmployeeSpecs.hasStatus(status));
+      }
+      if (officeId != null) {
+        spec = spec.and(EmployeeSpecs.hasOffice(officeId));
+      }
+      if (departmentId != null) {
+        spec = spec.and(EmployeeSpecs.hasDepartment(departmentId));
+      }
+
+      return repository.findAll(spec).stream()
+          .map(mapper::toDTO)
+          .toList();
     }
 
 
-    public EmployeeResponseDTO createEmployee(final EmployeeRequestDTO employeeRequestDTO) {
-        Employee employeeEntity = mapper.toEntity(employeeRequestDTO);
+    public EmployeeResponse createEmployee(final EmployeeCreateRequest employeeCreateRequest) {
+        Employee employeeEntity = mapper.toEntity(employeeCreateRequest);
         return mapper.toDTO(repository.save(employeeEntity));
     }
 
-    public EmployeeResponseDTO updateEmployee(final Long id, final EmployeeRequestDTO employeeRequestDTO) {
+    public EmployeeResponse updateEmployee(final Long id, final EmployeeCreateRequest employeeCreateRequest) {
 
         Employee employee = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Employee not Found"));
 
-        employee.setFirstName(employeeRequestDTO.getFirstName());
-        employee.setLastName(employeeRequestDTO.getLastName());
-        employee.setEmailId(employeeRequestDTO.getEmailId());
+        employee.setFirstName(employeeCreateRequest.getFirstName());
+        employee.setLastName(employeeCreateRequest.getLastName());
+        employee.setEmailId(employeeCreateRequest.getEmailId());
 
         return mapper.toDTO(repository.save(employee));
     }

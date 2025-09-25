@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class EmployeeResponseDTO {
+public class EmployeeResponse {
 
     private Long id;
     private String firstName;
@@ -20,6 +20,6 @@ public class EmployeeResponseDTO {
     private String emailId;
     private EmployeeStatus status;
     private LocalDateTime statusChangeAt;
-    private DepartmentResponse department;
-    private OfficeResponse office;
+    private Long departmentId;
+    private Long officeId;
 }

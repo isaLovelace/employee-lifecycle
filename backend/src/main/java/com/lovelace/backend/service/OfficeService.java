@@ -1,6 +1,6 @@
 package com.lovelace.backend.service;
 
-import com.lovelace.backend.dto.OfficeDTO;
+import com.lovelace.backend.dto.OfficeResponse;
 import com.lovelace.backend.mapper.OfficeMapper;
 import com.lovelace.backend.repository.OfficeRepository;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +15,7 @@ public class OfficeService {
     private final OfficeRepository repository;
     private final OfficeMapper mapper;
 
-    public List<OfficeDTO> getAllOffices() {
+    public List<OfficeResponse> getAllOffices() {
         return repository.findAll().stream()
                 .map(mapper::toDTO)
                 .toList();

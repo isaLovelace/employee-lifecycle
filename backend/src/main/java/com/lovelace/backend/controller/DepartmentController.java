@@ -1,6 +1,6 @@
 package com.lovelace.backend.controller;
 
-import com.lovelace.backend.dto.DepartmentDTO;
+import com.lovelace.backend.dto.DepartmentResponse;
 import com.lovelace.backend.service.DepartmentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,7 +17,7 @@ public class DepartmentController {
     private final DepartmentService service;
 
     @GetMapping
-    public List<DepartmentDTO> getAllDepartments() {
+    public List<DepartmentResponse> getAllDepartments() {
         return service.getAllDepartments();
     }
 }

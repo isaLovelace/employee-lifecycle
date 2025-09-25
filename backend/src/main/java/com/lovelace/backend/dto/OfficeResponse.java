@@ -9,7 +9,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class OfficeDTO {
+public class OfficeResponse {
 
     private Long id;
     private String name;

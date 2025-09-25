@@ -1,6 +1,6 @@
 package com.lovelace.backend.controller;
 
-import com.lovelace.backend.dto.OfficeDTO;
+import com.lovelace.backend.dto.OfficeResponse;
 import com.lovelace.backend.service.OfficeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,7 +17,7 @@ public class OfficeController {
     private final OfficeService service;
 
     @GetMapping
-    public List<OfficeDTO> getAllOffices() {
+    public List<OfficeResponse> getAllOffices() {
         return service.getAllOffices();
     }
 }

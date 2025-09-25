@@ -1,7 +1,8 @@
 package com.lovelace.backend.controller;
 
-import com.lovelace.backend.dto.EmployeeRequestDTO;
-import com.lovelace.backend.dto.EmployeeResponseDTO;
+import com.lovelace.backend.dto.EmployeeCreateRequest;
+import com.lovelace.backend.dto.EmployeeResponse;
+import com.lovelace.backend.enums.EmployeeStatus;
 import com.lovelace.backend.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -16,22 +17,24 @@ public class EmployeeController {
 	private final EmployeeService service;
 
 	@GetMapping
-	public List<EmployeeResponseDTO> getFilteredEmployees(@RequestParam(required = false) String status,
-														  @RequestParam(required = false) String office,
-														  @RequestParam(required = false) String department) {
-		return service.getAllActiveEmployees(); //TODO  CHANGED
+	public List<EmployeeResponse> getFilteredEmployees(@RequestParam(required = false) EmployeeStatus status,
+														  @RequestParam(required = false) Long officeId,
+														  @RequestParam(required = false) Long departmentId) {
+
+
+		return service.searchEmployees(status,officeId,departmentId);
 	}
 
 
 	@PostMapping
-	public EmployeeResponseDTO createEmployee(@RequestBody EmployeeRequestDTO employeeRequestDTO) {
-		return service.createEmployee(employeeRequestDTO);
+	public EmployeeResponse createEmployee(@RequestBody EmployeeCreateRequest employeeCreateRequest) {
+		return service.createEmployee(employeeCreateRequest);
 	}
 
 	@PutMapping("/{id}")
-	public EmployeeResponseDTO updateEmployee(@PathVariable Long id,
-											  @RequestBody EmployeeRequestDTO employeeRequestDTO) {
-		return service.updateEmployee(id,employeeRequestDTO);
+	public EmployeeResponse updateEmployee(@PathVariable Long id,
+											  @RequestBody EmployeeCreateRequest employeeCreateRequest) {
+		return service.updateEmployee(id, employeeCreateRequest);
 	}
 
 	@DeleteMapping("/{id}")
