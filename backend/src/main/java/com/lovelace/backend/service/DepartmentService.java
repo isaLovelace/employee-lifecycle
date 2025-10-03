@@ -1,6 +1,6 @@
 package com.lovelace.backend.service;
 
-import com.lovelace.backend.dto.DepartmentResponse;
+import com.lovelace.backend.dto.response.DepartmentResponse;
 import com.lovelace.backend.mapper.DepartmentMapper;
 import com.lovelace.backend.repository.DepartmentRepository;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +17,7 @@ public class DepartmentService {
 
     public List<DepartmentResponse> getAllDepartments() {
         return repository.findAll().stream()
-                .map(mapper::toDTO)
+                .map(mapper::toResponse)
                 .toList();
     }
 }

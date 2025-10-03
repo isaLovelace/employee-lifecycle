@@ -1,6 +1,6 @@
 package com.lovelace.backend.mapper;
 
-import com.lovelace.backend.dto.OfficeResponse;
+import com.lovelace.backend.dto.response.OfficeResponse;
 import com.lovelace.backend.entities.Office;
 import org.mapstruct.Mapper;
 
@@ -8,5 +8,5 @@ import org.mapstruct.Mapper;
 public interface OfficeMapper {
 
     Office toEntity(final OfficeResponse officeResponse);
-    OfficeResponse toDTO(final Office office);
+    OfficeResponse toResponse(final Office office);
 }
