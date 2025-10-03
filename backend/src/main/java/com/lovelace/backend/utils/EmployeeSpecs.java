@@ -2,6 +2,7 @@ package com.lovelace.backend.utils;
 
 import com.lovelace.backend.entities.Employee;
 import com.lovelace.backend.enums.EmployeeStatus;
+import java.util.Collection;
 import org.springframework.data.jpa.domain.Specification;
 
 public final class EmployeeSpecs {
@@ -9,19 +10,19 @@ public final class EmployeeSpecs {
   private EmployeeSpecs() {
   }
 
-  public static Specification<Employee> hasStatus(EmployeeStatus status) {
-    return (root, query, criteriaBuilder) -> criteriaBuilder.equal(
-        root.get("status"), status);
+  public static Specification<Employee> hasStatuses(Collection<EmployeeStatus> statuses) {
+    return (root, query, criteriaBuilder) ->
+        root.get("status").in(statuses);
   }
 
-  public static Specification<Employee> hasDepartment(Long departmentId) {
-    return (root, query, criteriaBuilder) -> criteriaBuilder.equal(
-        root.get("department").get("id"), departmentId);
+  public static Specification<Employee> hasDepartments(Collection<Long> departmentIds) {
+    return (root, query, criteriaBuilder) ->
+        root.get("department").get("id").in(departmentIds);
   }
 
-  public static Specification<Employee> hasOffice(Long officeId) {
-    return (root, query, criteriaBuilder) -> criteriaBuilder.equal(
-        root.get("office").get("id"), officeId);
+  public static Specification<Employee> hasOffices(Collection<Long> officeIds) {
+    return (root, query, criteriaBuilder) ->
+        root.get("office").get("id").in(officeIds);
   }
 
 }
