@@ -1,6 +1,6 @@
 package com.lovelace.backend.repository;
 
-import com.lovelace.backend.entities.Office;
+import com.lovelace.backend.entity.Office;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

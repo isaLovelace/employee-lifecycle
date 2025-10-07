@@ -1,7 +1,7 @@
 package com.lovelace.backend.mapper;
 
 import com.lovelace.backend.dto.response.DepartmentResponse;
-import com.lovelace.backend.entities.Department;
+import com.lovelace.backend.entity.Department;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")

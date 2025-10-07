@@ -1,6 +1,6 @@
 package com.lovelace.backend.repository;
 
-import com.lovelace.backend.entities.Employee;
+import com.lovelace.backend.entity.Employee;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;

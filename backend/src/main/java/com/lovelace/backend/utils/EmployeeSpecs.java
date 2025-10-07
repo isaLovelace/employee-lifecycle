@@ -1,6 +1,6 @@
 package com.lovelace.backend.utils;
 
-import com.lovelace.backend.entities.Employee;
+import com.lovelace.backend.entity.Employee;
 import com.lovelace.backend.enums.EmployeeStatus;
 import java.util.Collection;
 import org.springframework.data.jpa.domain.Specification;
