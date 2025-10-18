@@ -6,6 +6,13 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import java.util.List;
 
+/**
+ * Data Transfer Object for filtering employees based on various criteria.
+ *
+ * @param statuses      list of employee statuses to filter by
+ * @param officeIds     list of office IDs to filter by
+ * @param departmentIds list of department IDs to filter by
+ */
 public record EmployeeFilterRequest(
     @Size(max = 100, message = "Maximum 100 statuses allowed")
     List <@NotNull EmployeeStatus> statuses,

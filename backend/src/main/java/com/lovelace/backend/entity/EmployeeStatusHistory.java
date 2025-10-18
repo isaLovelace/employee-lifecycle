@@ -8,6 +8,9 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
+/**
+ * Entity class representing the history of status changes for an Employee.
+ */
 @Entity
 @Table(name = "employee_status_history")
 @Getter

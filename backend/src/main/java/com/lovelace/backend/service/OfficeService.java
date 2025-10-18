@@ -9,6 +9,9 @@ import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+/**
+ * Service class for managing Office entities.
+ */
 @Service
 @RequiredArgsConstructor
 public class OfficeService {
@@ -16,12 +19,23 @@ public class OfficeService {
     private final OfficeRepository repository;
     private final OfficeMapper mapper;
 
+    /**
+     * Retrieves all offices and maps them to OfficeResponse DTOs.
+     *
+     * @return List of OfficeResponse DTOs.
+     */
     public List<OfficeResponse> getAllOffices() {
         return repository.findAll().stream()
                 .map(mapper::toResponse)
                 .toList();
     }
-
+  /**
+   * Finds an Office by its ID or throws ResourceNotFoundException if not found.
+   *
+   * @param id The ID of the office.
+   * @return The found Office entity.
+   * @throws ResourceNotFoundException if the office is not found.
+   */
   public Office findByIdOrThrow(Long id) {
     return repository.findById(id)
         .orElseThrow(() -> new ResourceNotFoundException("Office not Found"));

@@ -8,6 +8,9 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+/**
+ * Custom validation annotation to ensure that a field is not blank if it is present (not null).
+ */
 @Target( {ElementType.FIELD})
 @Retention( RetentionPolicy.RUNTIME)
 @Constraint( validatedBy = NotBlankIfPresentValidator.class)

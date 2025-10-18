@@ -3,6 +3,9 @@ package com.lovelace.backend.validation;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
+/**
+ * Validator to ensure that a String is not blank if it is present (not null).
+ */
 public class NotBlankIfPresentValidator implements
     ConstraintValidator<NotBlankIfPresent, String> {
 

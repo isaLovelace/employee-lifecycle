@@ -21,6 +21,9 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Service class for managing Employee entities.
+ */
 @Service
 @RequiredArgsConstructor
 public class EmployeeService {
@@ -77,6 +80,13 @@ public class EmployeeService {
     return mapper.toResponse(repository.save(employee));
   }
 
+  /**
+   * Updates an existing employee with the provided data.
+   *
+   * @param id      the ID of the employee to update
+   * @param request EmployeeUpdateRequest containing updated data for the employee
+   * @return EmployeeResponse representing the updated employee
+   */
   public EmployeeResponse updateEmployee(final Long id, final EmployeeUpdateRequest request) {
 
     Employee employee = findByIdOrThrow(id);
@@ -89,6 +99,11 @@ public class EmployeeService {
     return mapper.toResponse(repository.save(employee));
   }
 
+  /**
+   * Soft deletes an employee by setting their status to TERMINATED.
+   *
+   * @param id the ID of the employee to soft delete
+   */
   public void softDeleteEmployee(final Long id) {
     Employee employee = findByIdOrThrow(id);
     employee.setStatus(EmployeeStatus.TERMINATED);

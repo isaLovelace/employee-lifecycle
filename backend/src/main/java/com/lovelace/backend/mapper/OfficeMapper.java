@@ -4,9 +4,10 @@ import com.lovelace.backend.dto.response.OfficeResponse;
 import com.lovelace.backend.entity.Office;
 import org.mapstruct.Mapper;
 
+/**
+ * Mapper interface for converting between Office entity and OfficeResponse DTO.
+ */
 @Mapper(componentModel = "spring")
 public interface OfficeMapper {
-
-    Office toEntity(final OfficeResponse officeResponse);
     OfficeResponse toResponse(final Office office);
 }

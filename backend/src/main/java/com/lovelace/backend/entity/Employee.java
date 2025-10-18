@@ -23,6 +23,9 @@ import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
+/**
+ * Entity class representing an Employee in the organization.
+ */
 @Entity
 @Table(name = "employees")
 @EntityListeners(AuditingEntityListener .class)

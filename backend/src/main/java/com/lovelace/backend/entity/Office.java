@@ -10,6 +10,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * Entity class representing an Office in the organization.
+ */
 @Entity
 @Table(name = "offices")
 @Getter
