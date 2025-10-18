@@ -1,4 +1,4 @@
-package com.lovelace.backend.utils;
+package com.lovelace.backend.specification;
 
 import com.lovelace.backend.entity.Employee;
 import com.lovelace.backend.enums.EmployeeStatus;
