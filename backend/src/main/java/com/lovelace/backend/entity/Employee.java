@@ -52,7 +52,7 @@ public class Employee {
 
   @Enumerated(EnumType.STRING)
   @Column(nullable = false)
-  private EmployeeStatus status = EmployeeStatus.ACTIVE;
+  private EmployeeStatus status;
 
   @ManyToOne(fetch = FetchType.LAZY, optional = false)
   @JoinColumn(name = "department_id", nullable = false)

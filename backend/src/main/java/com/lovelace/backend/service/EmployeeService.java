@@ -2,19 +2,24 @@ package com.lovelace.backend.service;
 
 import com.lovelace.backend.dto.request.EmployeeCreateRequest;
 import com.lovelace.backend.dto.request.EmployeeFilterRequest;
+import com.lovelace.backend.dto.request.EmployeeUpdateRequest;
 import com.lovelace.backend.dto.response.EmployeeResponse;
+import com.lovelace.backend.entity.Department;
+import com.lovelace.backend.entity.Employee;
+import com.lovelace.backend.entity.Office;
 import com.lovelace.backend.enums.EmployeeStatus;
 import com.lovelace.backend.exception.ResourceNotFoundException;
 import com.lovelace.backend.mapper.EmployeeMapper;
-import com.lovelace.backend.entity.Employee;
 import com.lovelace.backend.repository.EmployeeRepository;
-
-import com.lovelace.backend.utils.EmployeeSpecs;
+import com.lovelace.backend.specification.EmployeeSpecs;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Consumer;
+import java.util.function.Function;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -22,37 +27,34 @@ public class EmployeeService {
 
   private final EmployeeRepository repository;
   private final EmployeeMapper mapper;
+  private final DepartmentService departmentService;
+  private final OfficeService officeService;
 
   /**
    * Builds dynamic employee search specification based on provided filter criteria.
    *
-   * @param employeeFilterRequest employeeFilterRequest filter criteria containing
-   *                              optional statuses, office IDs, and department IDs
+   * @param employeeFilterRequest employeeFilterRequest filter criteria containing optional statuses, office IDs, and
+   *                              department IDs
    * @return filtered list of employees, or all employees if no valid filters provided
-   * @implNote Uses Specification.where(null) as starting point. This returns a
-   * Specification object whose toPredicate() returns null, meaning no WHERE conditions.
-   * Safe for .and() chaining.
+   * @implNote Uses Specification.where(null) as starting point. This returns a Specification object whose toPredicate()
+   * returns null, meaning no WHERE conditions. Safe for .and() chaining.
    */
-  public List<EmployeeResponse> searchEmployeesByFilter(
-      final EmployeeFilterRequest employeeFilterRequest) {
+  @Transactional(readOnly = true)
+  public List<EmployeeResponse> searchEmployeesByFilter(final EmployeeFilterRequest employeeFilterRequest) {
 
     // @deprecated Use Specification.unrestricted() instead when available
     // (Spring Data JPA 3.5.2+). Same effect, clearer semantics
-    @Deprecated(since = "Personal note", forRemoval = false)
+    @Deprecated(since = "Personal note", forRemoval = true)
     Specification<Employee> spec = Specification.where(null);
 
-    if (employeeFilterRequest.statuses() != null && !employeeFilterRequest.statuses()
-        .isEmpty()) {
+    if (employeeFilterRequest.statuses() != null && !employeeFilterRequest.statuses().isEmpty()) {
       spec = spec.and(EmployeeSpecs.hasStatuses(employeeFilterRequest.statuses()));
     }
-    if (employeeFilterRequest.officeIds() != null && !employeeFilterRequest.officeIds()
-        .isEmpty()) {
+    if (employeeFilterRequest.officeIds() != null && !employeeFilterRequest.officeIds().isEmpty()) {
       spec = spec.and(EmployeeSpecs.hasOffices(employeeFilterRequest.officeIds()));
     }
-    if (employeeFilterRequest.departmentIds() != null
-        && !employeeFilterRequest.departmentIds().isEmpty()) {
-      spec = spec.and(
-          EmployeeSpecs.hasDepartments(employeeFilterRequest.departmentIds()));
+    if (employeeFilterRequest.departmentIds() != null && !employeeFilterRequest.departmentIds().isEmpty()) {
+      spec = spec.and(EmployeeSpecs.hasDepartments(employeeFilterRequest.departmentIds()));
     }
 
     return repository.findAll(spec).stream()
@@ -60,32 +62,49 @@ public class EmployeeService {
         .toList();
   }
 
+/**
+   * Creates a new employee based on the provided request data.
+   *
+   * @param request EmployeeCreateRequest containing data for the new employee
+   * @return EmployeeResponse representing the created employee
+   */
+  public EmployeeResponse createEmployee(final EmployeeCreateRequest request) {
 
-  public EmployeeResponse createEmployee(
-      final EmployeeCreateRequest employeeCreateRequest) {
-    Employee employeeEntity = mapper.toEntity(employeeCreateRequest);
-    return mapper.toResponse(repository.save(employeeEntity));
+    Department department = departmentService.findByIdOrThrow(request.departmentId());
+    Office office = officeService.findByIdOrThrow(request.officeId());
+    Employee employee = mapper.toNewEntity(request, department, office);
+
+    return mapper.toResponse(repository.save(employee));
   }
 
-  public EmployeeResponse updateEmployee(final Long id,
-      final EmployeeCreateRequest employeeCreateRequest) {
+  public EmployeeResponse updateEmployee(final Long id, final EmployeeUpdateRequest request) {
 
-    Employee employee = repository.findById(id)
-        .orElseThrow(() -> new ResourceNotFoundException("Employee not Found"));
+    Employee employee = findByIdOrThrow(id);
 
-    employee.setFirstName(employeeCreateRequest.firstName());
-    employee.setLastName(employeeCreateRequest.lastName());
-    employee.setEmail(employeeCreateRequest.email());
+    setFieldIfPresent(request.departmentId(), departmentService::findByIdOrThrow, employee::setDepartment);
+    setFieldIfPresent(request.officeId(), officeService::findByIdOrThrow, employee::setOffice);
+
+    mapper.updateEmployee(request, employee);
 
     return mapper.toResponse(repository.save(employee));
   }
 
   public void softDeleteEmployee(final Long id) {
-    Employee employee = repository.findById(id)
-        .orElseThrow(() -> new ResourceNotFoundException("Employee not Found"));
-
+    Employee employee = findByIdOrThrow(id);
     employee.setStatus(EmployeeStatus.TERMINATED);
 
     repository.save(employee);
   }
+
+  private Employee findByIdOrThrow(Long id) {
+    return repository.findById(id)
+        .orElseThrow(() -> new ResourceNotFoundException("Employee not Found"));
+  }
+
+  private <T> void setFieldIfPresent(Long fieldId, Function<Long, T> finder, Consumer<T> setter) {
+    Optional.ofNullable(fieldId)
+        .map(finder)
+        .ifPresent(setter);
+  }
+
 }

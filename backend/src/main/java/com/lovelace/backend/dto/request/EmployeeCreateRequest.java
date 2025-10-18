@@ -11,9 +11,15 @@ public record EmployeeCreateRequest(
     @NotBlank(message = "Last name is required")
     String lastName,
 
-    @NotBlank(message = "email is required")
+    @NotBlank(message = "Email is required")
     @Email(message = "Email must be valid")
     String email,
+
+    @NotNull(message= "Phone is required" )
+    Long phone,
+
+    @NotBlank(message = "Address is required")
+    String address,
 
     @NotNull(message = "Department must be attributed to the employee")
     Long departmentId,
