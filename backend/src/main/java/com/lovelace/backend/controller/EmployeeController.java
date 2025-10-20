@@ -5,9 +5,13 @@ import com.lovelace.backend.dto.request.EmployeeFilterRequest;
 import com.lovelace.backend.dto.request.EmployeeUpdateRequest;
 import com.lovelace.backend.dto.response.EmployeeResponse;
 import com.lovelace.backend.service.EmployeeService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -21,28 +25,46 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/v1/employees")
 @RequiredArgsConstructor
+@Tag(name = "Employee management", description = "Operations for managing employees")
 public class EmployeeController {
 
   private final EmployeeService service;
 
+  //TODO COMPLETE WITH ERROR RESPONSE VERIFY IF IS WORKING FINE
+  @Operation(
+      summary = "Get employees by filter criteria",
+      description = "Filters are optional. Each filter list can contain up to 100 items.")
+  @ApiResponse(responseCode = "200", description = "Successfully retrieved list of employees matching the filter criteria")
+  @ApiResponse(responseCode = "400", description = "Invalid filter criteria provided")
   @GetMapping
-  public List<EmployeeResponse> getFilteredEmployees(
-     @Valid @ModelAttribute EmployeeFilterRequest employeeFilterRequest) {
-    return service.searchEmployeesByFilter(employeeFilterRequest);
+  public ResponseEntity<List<EmployeeResponse>> getFilteredEmployees(
+      @Valid @ModelAttribute EmployeeFilterRequest employeeFilterRequest) {
+    return ResponseEntity.ok(service.searchEmployeesByFilter(employeeFilterRequest));
   }
 
+  @Operation(summary = "Create a new employee")
+  @ApiResponse(responseCode = "200", description = "Successfully created a new employee")
+  @ApiResponse(responseCode = "400", description = "Invalid employee data provided")
+  @ApiResponse(responseCode = "404", description = "Department/Office not found")
   @PostMapping
   public EmployeeResponse createEmployee(
       @Valid @RequestBody EmployeeCreateRequest employeeCreateRequest) {
     return service.createEmployee(employeeCreateRequest);
   }
 
-  @PatchMapping ("/{id}")
+  @Operation(summary = "Update an existing employee")
+  @ApiResponse(responseCode = "200", description = "Successfully updated the employee")
+  @ApiResponse(responseCode = "400", description = "Invalid employee data provided")
+  @ApiResponse(responseCode = "404", description = "Employee/Department/Office not found")
+  @PatchMapping("/{id}")
   public EmployeeResponse updateEmployee(@PathVariable Long id,
-     @Valid @RequestBody EmployeeUpdateRequest employeeUpdateRequest) {
+      @Valid @RequestBody EmployeeUpdateRequest employeeUpdateRequest) {
     return service.updateEmployee(id, employeeUpdateRequest);
   }
 
+  @Operation(summary = "Soft delete an employee")
+  @ApiResponse(responseCode = "200", description = "Successfully soft deleted the employee")
+  @ApiResponse(responseCode = "404", description = "Employee not found")
   @DeleteMapping("/{id}")
   public void deleteEmployee(@PathVariable Long id) {
     service.softDeleteEmployee(id);

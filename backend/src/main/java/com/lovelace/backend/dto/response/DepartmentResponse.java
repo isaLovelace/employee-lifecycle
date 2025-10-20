@@ -1,11 +1,13 @@
 package com.lovelace.backend.dto.response;
 
-/**
- * Data Transfer Object for Department response.
- *
- * @param id   the ID of the department
- * @param name the name of the department
- */
-public record DepartmentResponse(Long id, String name) {
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "Data Transfer Object for Department response.")
+public record DepartmentResponse(
+
+    @Schema(description = "The ID of the department", example = "1")
+    Long id,
+    @Schema(description = "The name of the department", example = "Human Resources")
+    String name) {
 
 }

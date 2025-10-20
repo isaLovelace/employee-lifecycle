@@ -1,12 +1,17 @@
 package com.lovelace.backend.dto.response;
 
-/**
- * Data Transfer Object for Office response.
- *
- * @param id   the ID of the office
- * @param name the name of the office
- * @param city the city where the office is located
- */
-public record OfficeResponse(Long id, String name, String city) {
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "Data Transfer Object for Office response.")
+public record OfficeResponse(
+
+    @Schema(description = "The ID of the office", example = "1")
+    Long id,
+
+    @Schema(description = "The name of the office", example = "Headquarters")
+    String name,
+
+    @Schema(description = "The city where the office is located", example = "Coimbra")
+    String city) {
 
 }

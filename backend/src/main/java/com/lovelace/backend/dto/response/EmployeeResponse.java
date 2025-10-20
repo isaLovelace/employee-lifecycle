@@ -1,30 +1,51 @@
 package com.lovelace.backend.dto.response;
 
 import com.lovelace.backend.enums.EmployeeStatus;
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.LocalDateTime;
 
-/**
- * Data Transfer Object for Employee response.
- *
- * @param id           the ID of the employee
- * @param firstName    the first name of the employee
- * @param lastName     the last name of the employee
- * @param email        the email address of the employee
- * @param phone        the phone number of the employee
- * @param address      the address of the employee
- * @param status       the status of the employee
- * @param departmentId the ID of the department the employee belongs to
- * @param officeId     the ID of the office where the employee is located
- * @param createdAt    the timestamp when the employee record was created
- * @param updatedAt    the timestamp when the employee record was last updated
- * @param createdBy    the user who created the employee record
- * @param updatedBy    the user who last updated the employee record
- */
-public record EmployeeResponse(Long id, String firstName, String lastName, String email,
-                               Long phone, String address, EmployeeStatus status,
-                               Long departmentId, Long officeId, LocalDateTime createdAt,
-                               LocalDateTime updatedAt, String createdBy,
-                               String updatedBy) {
+
+@Schema(description = "Data Transfer Object for Employee response.")
+public record EmployeeResponse(
+
+    @Schema(description = "The ID of the employee", example = "1")
+    Long id,
+
+    @Schema(description = "The first name of the employee", example = "John")
+    String firstName,
+
+    @Schema(description = "The last name of the employee", example = "Doe")
+    String lastName,
+
+    @Schema(description = "The email address of the employee", example = "john.doe@company.com")
+    String email,
+
+    @Schema(description = "The phone number of the employee", example = "1234567890")
+    Long phone,
+
+    @Schema(description = "The address of the employee", example = "123 Main St, Cityville")
+    String address,
+
+    @Schema(description = "The status of the employee", example="ACTIVE")
+    EmployeeStatus status,
+
+    @Schema(description = "The ID of the department the employee belongs to", example = "1")
+    Long departmentId,
+
+    @Schema(description = "The ID of the office where the employee is located", example = "1")
+    Long officeId,
+
+    @Schema(description = "The timestamp when the employee record was created", example = "2024-01-01T12:00:00")
+    LocalDateTime createdAt,
+
+    @Schema(description = "The timestamp when the employee record was last updated", example = "2024-01-02T15:30:00")
+    LocalDateTime updatedAt,
+
+    @Schema(description = "The user who created the employee record", example = "admin")
+    String createdBy,
+
+    @Schema(description = "The user who last updated the employee record", example = "editor")
+    String updatedBy) {
 
 }
 
