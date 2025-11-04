@@ -2,13 +2,13 @@ package com.lovelace.backend.service;
 
 import com.lovelace.backend.dto.response.DepartmentResponse;
 import com.lovelace.backend.entity.Department;
+import com.lovelace.backend.enums.ErrorCode;
 import com.lovelace.backend.exception.ResourceNotFoundException;
 import com.lovelace.backend.mapper.DepartmentMapper;
 import com.lovelace.backend.repository.DepartmentRepository;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 /**
  * Service class for managing Department entities.
@@ -40,6 +40,6 @@ public class DepartmentService {
    */
   public Department findByIdOrThrow(Long id) {
     return repository.findById(id)
-        .orElseThrow(() -> new ResourceNotFoundException("Department not Found"));
+        .orElseThrow(() -> new ResourceNotFoundException(ErrorCode.DEPARTMENT_NOT_FOUND));
   }
 }

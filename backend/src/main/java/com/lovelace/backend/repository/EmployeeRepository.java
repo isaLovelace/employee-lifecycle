@@ -9,6 +9,8 @@ import org.springframework.stereotype.Repository;
  * Repository interface for Employee entity operations.
  */
 @Repository
-public interface EmployeeRepository extends JpaRepository<Employee,Long>, JpaSpecificationExecutor<Employee>{
+public interface EmployeeRepository extends JpaRepository<Employee, Long>, JpaSpecificationExecutor<Employee> {
+
+  boolean existsByEmail(String email);
 
 }

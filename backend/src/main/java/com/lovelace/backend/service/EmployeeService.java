@@ -8,6 +8,8 @@ import com.lovelace.backend.entity.Department;
 import com.lovelace.backend.entity.Employee;
 import com.lovelace.backend.entity.Office;
 import com.lovelace.backend.enums.EmployeeStatus;
+import com.lovelace.backend.enums.ErrorCode;
+import com.lovelace.backend.exception.DuplicatedResourceException;
 import com.lovelace.backend.exception.ResourceNotFoundException;
 import com.lovelace.backend.mapper.EmployeeMapper;
 import com.lovelace.backend.repository.EmployeeRepository;
@@ -65,7 +67,7 @@ public class EmployeeService {
         .toList();
   }
 
-/**
+  /**
    * Creates a new employee based on the provided request data.
    *
    * @param request EmployeeCreateRequest containing data for the new employee
@@ -73,8 +75,11 @@ public class EmployeeService {
    */
   public EmployeeResponse createEmployee(final EmployeeCreateRequest request) {
 
+    validateEmailIsUniqueIfPresent(request.email());
+
     Department department = departmentService.findByIdOrThrow(request.departmentId());
     Office office = officeService.findByIdOrThrow(request.officeId());
+
     Employee employee = mapper.toNewEntity(request, department, office);
 
     return mapper.toResponse(repository.save(employee));
@@ -91,8 +96,9 @@ public class EmployeeService {
 
     Employee employee = findByIdOrThrow(id);
 
-    setFieldIfPresent(request.departmentId(), departmentService::findByIdOrThrow, employee::setDepartment);
-    setFieldIfPresent(request.officeId(), officeService::findByIdOrThrow, employee::setOffice);
+    validateEmailIsUniqueIfPresent(request.email());
+    setFieldIfPresentAndValid(request.departmentId(), departmentService::findByIdOrThrow, employee::setDepartment);
+    setFieldIfPresentAndValid(request.officeId(), officeService::findByIdOrThrow, employee::setOffice);
 
     mapper.updateEmployee(request, employee);
 
@@ -113,13 +119,19 @@ public class EmployeeService {
 
   private Employee findByIdOrThrow(Long id) {
     return repository.findById(id)
-        .orElseThrow(() -> new ResourceNotFoundException("Employee not Found"));
+        .orElseThrow(() -> new ResourceNotFoundException(ErrorCode.EMPLOYEE_NOT_FOUND));
   }
 
-  private <T> void setFieldIfPresent(Long fieldId, Function<Long, T> finder, Consumer<T> setter) {
+  private <T> void setFieldIfPresentAndValid(Long fieldId, Function<Long, T> finder, Consumer<T> setter) {
     Optional.ofNullable(fieldId)
         .map(finder)
         .ifPresent(setter);
+  }
+
+  private void validateEmailIsUniqueIfPresent(String email) {
+    if (email != null && repository.existsByEmail(email)) {
+      throw new DuplicatedResourceException(ErrorCode.DUPLICATED_EMAIL);
+    }
   }
 
 }

@@ -1,12 +1,15 @@
 package com.lovelace.backend.exception;
 
+import com.lovelace.backend.enums.ErrorCode;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.ResponseStatus;
 
-@ResponseStatus(value = HttpStatus.NOT_FOUND)
-public class ResourceNotFoundException extends  RuntimeException{
 
-	public ResourceNotFoundException(final String message) {
-		super(message);
-	}
+/**
+ * Exception thrown when a requested resource is not found.
+ */
+public class ResourceNotFoundException extends BaseAppException {
+
+  public ResourceNotFoundException(final ErrorCode errorCode) {
+    super(errorCode, HttpStatus.NOT_FOUND);
+  }
 }
