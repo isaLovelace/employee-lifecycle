@@ -11,10 +11,10 @@ import java.util.Map;
 @Schema(description = "Data Transfer Object for Error response.")
 public record ErrorResponse(
 
-    @Schema(description = "Mapping code between frontend and backend", example = "EMPLOYEE_NOT_FOUND")
+    @Schema(description = "Mapping code between frontend and backend", example = "INVALID_REQUEST/EMPLOYEE_NOT_FOUND/DUPLICATE_EMAIL/...")
     ErrorCode errorCode,
 
-    @Schema(description = "The error message", example = "Employee not found")
+    @Schema(description = "The error message", example = "Invalid request/Employee not found/...")
     String message,
 
     @Schema(description = "Additional details about the error")
