@@ -20,6 +20,9 @@
     <tr *ngFor="let employee of employees">
         <td> {{employee.firstName}}</td>
         <td> {{employee.lastName}}</td>
+        <td> {{employee.status}}</td>
+        <td> {{employee.officeId}}</td>
+        <td> {{employee.departmentId}}</td>
         <td>
             <!-- Details Button -->
             <button class="blue-button btn btn-sm me-2" (click)="viewEmployee(employee.id)">

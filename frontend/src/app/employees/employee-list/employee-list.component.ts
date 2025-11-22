@@ -20,8 +20,8 @@ export class EmployeeListComponent implements OnInit {
 
   filters: EmployeeFilter = {
     statuses: [EmployeeStatus.ACTIVE],
-    officeIds: null,
-    departmentIds: null
+    officeIds: [],
+    departmentIds: []
   };
 
   constructor(
