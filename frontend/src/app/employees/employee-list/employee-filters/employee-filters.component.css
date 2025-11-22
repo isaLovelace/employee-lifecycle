@@ -19,3 +19,8 @@ ng-select {
     max-height: 32px;
 }
 
+::ng-deep .ng-select .ng-placeholder {
+    color: black !important;
+}
+
+

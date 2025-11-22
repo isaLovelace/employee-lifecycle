@@ -7,64 +7,87 @@ import { DepartmentService } from '../../../services/department.service';
 import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { EmployeeFilter } from '../../../models/EmployeeFilter';
+import { Office } from '../../../models/office';
+import { Department } from '../../../models/department';
 
 @Component({
   selector: 'app-employee-filters',
   standalone: true,
   imports: [CommonModule, FormsModule, NgSelectModule],
   templateUrl: './employee-filters.component.html',
-  styleUrl: './employee-filters.component.css',
+  styleUrls: ['./employee-filters.component.css'],
 })
 export class EmployeeFiltersComponent implements OnInit {
   @Output() filtersApplied = new EventEmitter<EmployeeFilter>();
 
   // Static options
-  statusOptions: { value: EmployeeStatus; label: string }[] = Object.values(EmployeeStatus).map((status) => ({value: status,
-    label: EmployeeStatusLabels[status],
+  statusOptions = Object.entries(EmployeeStatusLabels).map(([value, label]) => ({
+    value: value as EmployeeStatus,
+    label,
   }));
 
-  // Dynamic filter data
-  offices: { id: number; name: string; city: string }[] = [];
-  departments: { id: number; name: string }[] = [];
+  // Dynamic filter options
+  officeOptions: Office[] = [];
+  departmentOptions: Department[] = [];
 
-  // Initial filter values
-  filter: EmployeeFilter = {
+  // Default filter values
+  defaultFilters: EmployeeFilter = {
     statuses: [EmployeeStatus.ACTIVE],
-    officeIds: null,
-    departmentIds: null,
+    officeIds: [],
+    departmentIds: [],
   };
 
-  constructor(
-    private officeService: OfficeService,
-    private departmentService: DepartmentService
-  ) {}
+  // Selected filters (initialized with default values)
+  selectedFilters: EmployeeFilter = { ...this.defaultFilters };
+
+  constructor(private officeService: OfficeService, private departmentService: DepartmentService) {}
 
   ngOnInit(): void {
-    // Load dropdown data
-    this.officeService
-      .getAllOffices()
-      .subscribe((offices) => (this.offices = offices));
-    this.departmentService
-      .getAllDepartments()
-      .subscribe((departments) => (this.departments = departments));
+    this.loadOfficeOptions();
+    this.loadDepartmentOptions();
 
-    // Initial apply with default filters
+    // Emit initial filters
     this.applyFilters();
   }
 
+  // ------- Actions -------
+
   applyFilters(): void {
-    this.filtersApplied.emit({
-      statuses: this.filter.statuses,
-      officeIds: this.filter.officeIds,
-      departmentIds: this.filter.officeIds,
-    });
+    this.filtersApplied.emit(this.normalizeFilters());
   }
 
   onClearFilters(): void {
-    this.filter.statuses = [EmployeeStatus.ACTIVE]; // default stays active
-    this.filter.officeIds = null;
-    this.filter.departmentIds = null;
-
+    this.selectedFilters = structuredClone(this.defaultFilters);
     this.applyFilters();
+  }
+
+  // ------- Dropdown Data Loading -------
+
+  private loadOfficeOptions(): void {
+    this.officeService.getAllOffices().subscribe((offices) => {
+      this.officeOptions = offices ?? [];
+    });
+  }
+
+  private loadDepartmentOptions(): void {
+    this.departmentService.getAllDepartments().subscribe((depts) => {
+      this.departmentOptions = depts ?? [];
+    });
+  }
+
+  // -------------- Normalize filters to avoid sending unnecessary data - backend interprets [] as "all"  --------
+
+  private normalizeFilters(): EmployeeFilter {
+    return {
+      statuses: this.selectedFilters.statuses.length === this.statusOptions.length ? [] : this.selectedFilters.statuses,
+
+      officeIds:
+        this.selectedFilters.officeIds.length === this.officeOptions.length ? [] : this.selectedFilters.officeIds,
+
+      departmentIds:
+        this.selectedFilters.departmentIds.length === this.departmentOptions.length
+          ? []
+          : this.selectedFilters.departmentIds,
+    };
   }
 }

@@ -1,85 +1,81 @@
 <div class="header-bar p-3 rounded border">
-    <form class="d-flex flex-nowrap align-items-center gap-3 mb-0" (ngSubmit)="applyFilters()">
+  <form class="d-flex flex-nowrap align-items-center gap-3 mb-0" (ngSubmit)="applyFilters()">
+    <!-- STATUS FILTER -->
+    <div class="d-flex align-items-center me-2">
+      <label for="statusFilter" class="me-2 mb-0 fw-bold">Status:</label>
+      <ng-select
+        id="statusFilter"
+        [items]="statusOptions"
+        bindLabel="label"
+        bindValue="value"
+        [multiple]="true"
+        [(ngModel)]="selectedFilters.statuses"
+        [clearable]="false"
+        [closeOnSelect]="false"
+        name="statuses"
+        placeholder="All Statuses"
+        class="w-auto"
+      >
+        <ng-template ng-multi-label-tmp let-items="items">
+          <span *ngIf="items.length === statusOptions.length">All Statuses</span>
+          <span *ngIf="items.length === 1">{{ items[0].label }}</span>
+          <span *ngIf="items.length > 1 && items.length < statusOptions.length">{{ items.length }} selected</span>
+        </ng-template>
+      </ng-select>
+    </div>
 
-        <!-- Status -->
-        <div class="d-flex align-items-center me-2">
-            <label for="statusFilter" class="me-2 mb-0 fw-bold">Status:</label>
-            <ng-select
-                    id="statusFilter"
-                    [items]="statusOptions"
-                    bindLabel="label"
-                    bindValue="value"
-                    [multiple]="true"
-                    [(ngModel)]="filter.statuses"
-                    [clearable]="false"
-                    [closeOnSelect]="false"
-                    name="statuses"
-                    placeholder="Choose Status"
-                    class="w-auto">
-                <ng-template ng-multi-label-tmp let-items="items">
-                    <span *ngIf="items.length === statusOptions.length">All</span>
-                    <span *ngIf="items.length === 1">{{ items[0].label }}</span>
-                    <span *ngIf="items.length > 1 && items.length < statusOptions.length">{{ items.length }} selected</span>
-                    <span *ngIf="!items.length">None</span>
-                </ng-template>
-            </ng-select>
-        </div>
+    <!-- Office -->
+    <div class="d-flex align-items-center me-2">
+      <label for="officeFilter" class="me-2 mb-0 fw-bold">Office:</label>
+      <ng-select
+        id="officeFilter"
+        [items]="officeOptions"
+        bindLabel="name"
+        bindValue="id"
+        [multiple]="true"
+        [(ngModel)]="selectedFilters.officeIds"
+        [clearable]="false"
+        [closeOnSelect]="false"
+        name="offices"
+        placeholder="All Offices"
+        class="w-auto"
+      >
+        <ng-template ng-multi-label-tmp let-items="items">
+          <span *ngIf="items.length === officeOptions.length">All Offices</span>
+          <span *ngIf="items.length === 1">{{ items[0].name }}</span>
+          <span *ngIf="items.length > 1 && items.length < officeOptions.length">{{ items.length }} selected</span>
+        </ng-template>
+      </ng-select>
+    </div>
 
-        <!-- Office -->
-        <div class="d-flex align-items-center me-2">
-            <label for="officeFilter" class="me-2 mb-0 fw-bold">Office:</label>
-            <ng-select
-                    id="officeFilter"
-                    [items]="offices"
-                    bindLabel="name"
-                    bindValue="id"
-                    [multiple]="true"
-                    [(ngModel)]="filter.officeIds"
-                    [clearable]="false"
-                    [closeOnSelect]="false"
-                    name="offices"
-                    placeholder="All Offices"
-                    class="w-auto">
+    <!-- Department -->
+    <div class="d-flex align-items-center me-2">
+      <label for="departmentFilter" class="me-2 mb-0 fw-bold">Department:</label>
+      <ng-select
+        id="departmentFilter"
+        [items]="departmentOptions"
+        bindLabel="name"
+        bindValue="id"
+        [multiple]="true"
+        [(ngModel)]="selectedFilters.departmentIds"
+        [clearable]="false"
+        [closeOnSelect]="false"
+        name="departments"
+        placeholder="All Departments"
+        class="w-auto"
+      >
+        <ng-template ng-multi-label-tmp let-items="items">
+          <span *ngIf="items.length === departmentOptions.length">All Departments</span>
+          <span *ngIf="items.length === 1">{{ items[0].name }}</span>
+          <span *ngIf="items.length > 1 && items.length < departmentOptions.length">{{ items.length }} selected</span>
+        </ng-template>
+      </ng-select>
+    </div>
 
-                <ng-template ng-multi-label-tmp let-items="items">
-                    <span *ngIf="items.length === offices.length">All Offices</span>
-                    <span *ngIf="items.length && items.length < offices.length">{{ items.length }} selected</span>
-                    <span *ngIf="!items.length">None</span>
-                </ng-template>
-
-            </ng-select>
-        </div>
-
-        <!-- Department -->
-        <div class="d-flex align-items-center me-2">
-            <label for="departmentFilter" class="me-2 mb-0 fw-bold">Department:</label>
-            <ng-select
-                    id="departmentFilter"
-                    [items]="departments"
-                    bindLabel="name"
-                    bindValue="id"
-                    [multiple]="true"
-                    [(ngModel)]="filter.departmentIds"
-                    [clearable]="false"
-                    [closeOnSelect]="false"
-                    name="departments"
-                    placeholder="All Departments"
-                    class="w-auto">
-
-                <ng-template ng-multi-label-tmp let-items="items">
-                    <span *ngIf="items.length === departments.length">All Departments</span>
-                    <span *ngIf="items.length && items.length < departments.length">{{ items.length }} selected</span>
-                    <span *ngIf="!items.length">None</span>
-                </ng-template>
-
-            </ng-select>
-        </div>
-
-        <!-- Filter Buttons -->
-        <div class="d-flex align-items-center ms-5">
-            <button class="filter-button me-2" (click)="onClearFilters()">Clear</button>
-            <button type="button" class="filter-button">Apply</button>
-        </div>
-
-    </form>
+    <!-- Filter Buttons -->
+    <div class="d-flex align-items-center ms-5">
+      <button type="button" class="filter-button me-2" (click)="onClearFilters()">Clear</button>
+      <button type="submit" class="filter-button">Apply</button>
+    </div>
+  </form>
 </div>
