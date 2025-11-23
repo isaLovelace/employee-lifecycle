@@ -9,6 +9,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { EmployeeFilter } from '../../../models/EmployeeFilter';
 import { Office } from '../../../models/office';
 import { Department } from '../../../models/department';
+import { LookupService } from '../../../services/lookup.service';
 
 @Component({
   selector: 'app-employee-filters',
@@ -38,9 +39,9 @@ export class EmployeeFiltersComponent implements OnInit {
   };
 
   // Selected filters (initialized with default values)
-  selectedFilters: EmployeeFilter = { ...this.defaultFilters };
+  selectedFilters: EmployeeFilter = structuredClone(this.defaultFilters);
 
-  constructor(private officeService: OfficeService, private departmentService: DepartmentService) {}
+  constructor(private officeService: OfficeService, private departmentService: DepartmentService, private lookupService: LookupService) {}
 
   ngOnInit(): void {
     this.loadOfficeOptions();
@@ -66,12 +67,14 @@ export class EmployeeFiltersComponent implements OnInit {
   private loadOfficeOptions(): void {
     this.officeService.getAllOffices().subscribe((offices) => {
       this.officeOptions = offices ?? [];
+       this.lookupService.setOffices(offices);
     });
   }
 
   private loadDepartmentOptions(): void {
     this.departmentService.getAllDepartments().subscribe((depts) => {
       this.departmentOptions = depts ?? [];
+      this.lookupService.setDepartments(depts);
     });
   }
 

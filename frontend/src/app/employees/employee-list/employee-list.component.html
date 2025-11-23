@@ -1,35 +1,37 @@
-<app-employee-filters (filtersApplied)="onFiltersApplied($event)"></app-employee-filters>
+<div class="employee-filters-container mb-3">
+    <app-employee-filters (filtersApplied)="onFiltersApplied($event)"></app-employee-filters>
+</div>
 
-<div class="d-flex justify-content-end">
+<div class="d-flex justify-content-end mb-3">
     <button class="blue-button add-button">+ Add Employee</button>
 </div>
 
 
-<table class="table custom-table table-striped">
-    <thead>
+<table class="table custom-table table-hover table-striped ">
+    <thead class="table-light">
     <tr>
-        <th> First Name</th>
-        <th> Last Name</th>
-        <th> Status </th>
-        <th> Office </th>
-        <th> Department </th>
-        <th> Actions</th>
+        <th class="spacing"> First Name</th>
+        <th class="spacing"> Last Name</th>
+        <th class="spacing"> Status </th>
+        <th class="spacing" > Office </th>
+        <th class="spacing" > Department </th>
+        <th class="text-center"> Actions</th>
     </tr>
     </thead>
     <tbody>
     <tr *ngFor="let employee of employees">
-        <td> {{employee.firstName}}</td>
-        <td> {{employee.lastName}}</td>
-        <td> {{employee.status}}</td>
-        <td> {{employee.officeId}}</td>
-        <td> {{employee.departmentId}}</td>
-        <td>
+        <td class="spacing"> {{employee.firstName}}</td>
+        <td class="spacing"> {{employee.lastName}}</td>
+        <td class="spacing"> {{employee.status}}</td>
+        <td class="spacing"> {{getOfficeName(employee.officeId)}}</td>
+        <td class="spacing"> {{getDepartmentName(employee.departmentId)}}</td>
+        <td class="text-center">
             <!-- Details Button -->
-            <button class="blue-button btn btn-sm me-2" (click)="viewEmployee(employee.id)">
+            <button type="button" class="blue-button btn btn-sm me-2" (click)="viewEmployee(employee.id)">
                 <i class="bi bi-eye"></i>
             </button>
             <!-- Delete Button-->
-            <button class="btn btn-danger btn-sm" (click)="deleteEmployee(employee.id)">
+            <button type="button" class="btn btn-danger btn-sm" (click)="deleteEmployee(employee.id)">
                 <i class="bi bi-trash"></i>
             </button>
         </td>
