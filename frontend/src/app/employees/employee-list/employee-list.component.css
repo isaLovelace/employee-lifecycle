@@ -27,4 +27,18 @@ table.custom-table thead th:last-child {
   border-top-right-radius: 6px;
 }
 
+/* Hover effect for table rows */
+
+::ng-deep table.custom-table.table-striped.table-hover tbody tr:hover {
+  background-color: lightblue !important;
+}
+
+.spacing {
+  padding-left: 2rem;
+  padding-right: 1.5rem;
+  text-align: left;
+}
+
+
+
 
