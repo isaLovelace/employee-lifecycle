@@ -75,7 +75,7 @@ public class EmployeeService {
    */
   public EmployeeResponse createEmployee(final EmployeeCreateRequest request) {
 
-    validateEmailIsUniqueIfPresent(request.email());
+    validateEmailIsUniqueIfPresent(request.email());//todo validate if this is truly necessary
 
     Department department = departmentService.findByIdOrThrow(request.departmentId());
     Office office = officeService.findByIdOrThrow(request.officeId());

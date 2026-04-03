@@ -11,6 +11,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface EmployeeRepository extends JpaRepository<Employee, Long>, JpaSpecificationExecutor<Employee> {
 
-  boolean existsByEmail(String email);
+  boolean existsByEmail(String email); //todo confirm if db wouldnt throw an error when trying to create since email is unique
 
 }
