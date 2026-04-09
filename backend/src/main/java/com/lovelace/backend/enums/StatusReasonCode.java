@@ -2,6 +2,7 @@ package com.lovelace.backend.enums;
 
 public enum StatusReasonCode {
 
+    HIRED,
     ON_LEAVE,
     SICK_LEAVE,
     SUSPENSION,
