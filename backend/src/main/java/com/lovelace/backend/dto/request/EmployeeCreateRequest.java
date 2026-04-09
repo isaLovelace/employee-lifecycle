@@ -16,11 +16,6 @@ public record EmployeeCreateRequest(
     @NotBlank(message = "Last name is required")
     String lastName,
 
-    @Schema(description = "The email address of the employee", example = "john.doe@company.com")
-    @NotBlank(message = "Email is required")
-    @Email(message = "Email must be valid")
-    String email,
-
     @Schema(description = "The phone number of the employee", example = "1234567890")
     @NotNull(message = "Phone is required")
     Long phone,

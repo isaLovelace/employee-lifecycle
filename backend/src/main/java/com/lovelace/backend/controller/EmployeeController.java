@@ -60,11 +60,6 @@ public class EmployeeController {
       description = "Department/Office not found",
       content = @Content(schema = @Schema(implementation = ErrorResponse.class))
   )
-  @ApiResponse(
-      responseCode = "409",
-      description = "Email already in use",
-      content = @Content(schema = @Schema(implementation = ErrorResponse.class))
-  )
   @PostMapping
   public EmployeeResponse createEmployee(
       @Valid @RequestBody EmployeeCreateRequest employeeCreateRequest) {

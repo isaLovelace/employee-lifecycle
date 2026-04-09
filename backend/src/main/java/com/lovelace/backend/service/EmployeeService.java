@@ -14,14 +14,15 @@ import com.lovelace.backend.exception.ResourceNotFoundException;
 import com.lovelace.backend.mapper.EmployeeMapper;
 import com.lovelace.backend.repository.EmployeeRepository;
 import com.lovelace.backend.specification.EmployeeSpecs;
-import java.util.List;
-import java.util.Optional;
-import java.util.function.Consumer;
-import java.util.function.Function;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Consumer;
+import java.util.function.Function;
 
 /**
  * Service class for managing Employee entities.
@@ -32,6 +33,7 @@ public class EmployeeService {
 
   private final EmployeeRepository repository;
   private final EmployeeMapper mapper;
+  private final EmployeeStatusHistoryService employeeStatusHistoryService;
   private final DepartmentService departmentService;
   private final OfficeService officeService;
 
@@ -73,16 +75,19 @@ public class EmployeeService {
    * @param request EmployeeCreateRequest containing data for the new employee
    * @return EmployeeResponse representing the created employee
    */
+  @Transactional
   public EmployeeResponse createEmployee(final EmployeeCreateRequest request) {
-
-    validateEmailIsUniqueIfPresent(request.email());//todo validate if this is truly necessary
 
     Department department = departmentService.findByIdOrThrow(request.departmentId());
     Office office = officeService.findByIdOrThrow(request.officeId());
 
     Employee employee = mapper.toNewEntity(request, department, office);
+    employee.setStatus(EmployeeStatus.ONBOARDING);
+    Employee savedEmployee = repository.save(employee);
 
-    return mapper.toResponse(repository.save(employee));
+    employeeStatusHistoryService.recordInitialStatus(employee);
+
+    return mapper.toResponse(savedEmployee);
   }
 
   /**
