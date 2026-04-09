@@ -47,14 +47,14 @@ public class Employee {
   @Column(name = "email", nullable = false, unique = true)
   private String email;
 
-  @Column(name = "phone")
-  private Long phone;
+  @Column(name = "phone", length = 30)
+  private String phone;
 
   @Column(name = "address")
   private String address;
 
   @Enumerated(EnumType.STRING)
-  @Column(nullable = false)
+  @Column(name ="status", nullable = false)
   private EmployeeStatus status;
 
   @ManyToOne(fetch = FetchType.LAZY, optional = false)

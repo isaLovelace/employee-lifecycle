@@ -1,6 +1,7 @@
 package com.lovelace.backend.entity;
 
 import com.lovelace.backend.enums.EmployeeStatus;
+import com.lovelace.backend.enums.StatusReasonCode;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -27,12 +28,8 @@ public class EmployeeStatusHistory {
   private Employee employee;
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "old_status")
-  private EmployeeStatus oldStatus;
-
-  @Enumerated(EnumType.STRING)
-  @Column(name = "new_status", nullable = false)
-  private EmployeeStatus newStatus;
+  @Column(name = "status", nullable = false)
+  private EmployeeStatus status;
 
   @Column(name = "changed_at", nullable = false)
   private LocalDateTime changedAt;
@@ -40,9 +37,10 @@ public class EmployeeStatusHistory {
   @Column(name = "changed_by", length = 100)
   private String changedBy;
 
-  @Column(name = "reason", length = 500)
-  private String reason;
+  @Enumerated(EnumType.STRING)
+  @Column(name = "reason_code")
+  private StatusReasonCode reasonCode;
 
-  @Column(name = "notes", length = 1000)
-  private String notes;
+  @Column(name = "reason_details", length = 1000)
+  private String reasonDetails;
 }
