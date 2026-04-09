@@ -6,6 +6,8 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.CreatedBy;
+import org.springframework.data.annotation.CreatedDate;
 
 import java.time.LocalDateTime;
 
@@ -19,28 +21,30 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class EmployeeStatusHistory {
 
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-  @ManyToOne(fetch = FetchType.LAZY, optional = false)
-  @JoinColumn(name = "employee_id", nullable = false)
-  private Employee employee;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "employee_id", nullable = false)
+    private Employee employee;
 
-  @Enumerated(EnumType.STRING)
-  @Column(name = "status", nullable = false)
-  private EmployeeStatus status;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false)
+    private EmployeeStatus status;
 
-  @Column(name = "changed_at", nullable = false)
-  private LocalDateTime changedAt;
+    @CreatedDate
+    @Column(name = "changed_at", nullable = false, updatable = false)
+    private LocalDateTime changedAt;
 
-  @Column(name = "changed_by", length = 100)
-  private String changedBy;
+    @CreatedBy
+    @Column(name = "changed_by", updatable = false, length = 100)
+    private String changedBy;
 
-  @Enumerated(EnumType.STRING)
-  @Column(name = "reason_code")
-  private StatusReasonCode reasonCode;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "reason_code")
+    private StatusReasonCode reasonCode;
 
-  @Column(name = "reason_details", length = 1000)
-  private String reasonDetails;
+    @Column(name = "reason_details", length = 1000)
+    private String reasonDetails;
 }
