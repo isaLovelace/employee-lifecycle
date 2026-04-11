@@ -27,8 +27,6 @@ public interface EmployeeMapper {
    * @return a new Employee entity
    */
   @Mapping(target = "id", ignore = true)
-  @Mapping(target = "department", source = "department")
-  @Mapping(target = "office", source = "office")
   Employee toNewEntity(final EmployeeCreateRequest request, final Department department, final Office office);
 
   /**

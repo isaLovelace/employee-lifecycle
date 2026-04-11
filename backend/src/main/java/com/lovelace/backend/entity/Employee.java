@@ -44,7 +44,7 @@ public class Employee {
   @Column(name = "last_name", nullable = false)
   private String lastName;
 
-  @Column(name = "email", nullable = false, unique = true)
+  @Column(name = "email", unique = true)
   private String email;
 
   @Column(name = "phone", length = 30)

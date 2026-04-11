@@ -85,7 +85,7 @@ public class EmployeeService {
     employee.setStatus(EmployeeStatus.ONBOARDING);
     Employee savedEmployee = repository.save(employee);
 
-    employeeStatusHistoryService.recordInitialStatus(employee);
+    employeeStatusHistoryService.recordInitialStatus(savedEmployee);
 
     return mapper.toResponse(savedEmployee);
   }
