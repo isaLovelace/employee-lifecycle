@@ -8,6 +8,7 @@ import lombok.Setter;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
 
@@ -16,6 +17,7 @@ import java.time.LocalDateTime;
  */
 @Entity
 @Table(name = "employee_status_history")
+@EntityListeners(AuditingEntityListener.class)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -42,7 +44,7 @@ public class EmployeeStatusHistory {
     private String changedBy;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "reason_code")
+    @Column(name = "reason_code", nullable = false)
     private StatusReasonCode reasonCode;
 
     @Column(name = "reason_details", length = 1000)

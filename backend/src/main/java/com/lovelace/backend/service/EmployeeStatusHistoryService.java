@@ -7,7 +7,6 @@ import com.lovelace.backend.enums.StatusReasonCode;
 import com.lovelace.backend.repository.EmployeeStatusHistoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Service class for managing Employee status history entities.
@@ -18,7 +17,6 @@ public class EmployeeStatusHistoryService {
 
     private final EmployeeStatusHistoryRepository repository;
 
-    @Transactional
     void recordInitialStatus(Employee employee) {
 
         EmployeeStatusHistory statusHistory = new EmployeeStatusHistory();
