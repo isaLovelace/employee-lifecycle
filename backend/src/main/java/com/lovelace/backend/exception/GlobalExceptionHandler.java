@@ -40,7 +40,7 @@ public class GlobalExceptionHandler {
   }
 
   @ExceptionHandler(HttpMessageNotReadableException.class)
-  public ResponseEntity<ErrorResponse> handle(final HttpMessageNotReadableException ex) {
+  public ResponseEntity<ErrorResponse> handleMalformedRequest() {
 
     final ErrorResponse response = new ErrorResponse(ErrorCode.BAD_REQUEST);
     return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
