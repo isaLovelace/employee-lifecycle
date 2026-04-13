@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 public enum ErrorCode {
 
   INVALID_REQUEST("Invalid request"),
+  BAD_REQUEST("Bad request body: malformed JSON or invalid field types"),
 
   DEPARTMENT_NOT_FOUND("Department not found"),
   OFFICE_NOT_FOUND("Office not found"),
