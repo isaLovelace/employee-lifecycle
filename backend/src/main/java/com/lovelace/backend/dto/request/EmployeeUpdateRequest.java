@@ -22,7 +22,7 @@ public record EmployeeUpdateRequest(
     String email,
 
     @Schema(description = "The phone number of the employee", example = "1234567890")
-    Long phone,
+    String phone,
 
     @Schema(description = "The address of the employee", example = "123 Main St, Cityville")
     @NotBlankIfPresent (message = "Address should not be empty or blank")

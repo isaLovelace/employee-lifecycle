@@ -21,7 +21,7 @@ public record EmployeeResponse(
     String email,
 
     @Schema(description = "The phone number of the employee", example = "1234567890")
-    Long phone,
+    String phone,
 
     @Schema(description = "The address of the employee", example = "123 Main St, Cityville")
     String address,
