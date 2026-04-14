@@ -4,20 +4,16 @@ import com.lovelace.backend.enums.EmployeeStatus;
 import com.lovelace.backend.enums.StatusReasonCode;
 import jakarta.persistence.*;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.NoArgsConstructor;
-import org.springframework.data.annotation.CreatedBy;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import lombok.Setter;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 /**
  * Entity class representing the history of status changes for an Employee.
  */
 @Entity
 @Table(name = "employee_status_history")
-@EntityListeners(AuditingEntityListener.class)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -32,21 +28,19 @@ public class EmployeeStatusHistory {
     private Employee employee;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "status", nullable = false)
+    @Column(nullable = false)
     private EmployeeStatus status;
 
-    @CreatedDate
-    @Column(name = "changed_at", nullable = false, updatable = false)
-    private LocalDateTime changedAt;
+    @Column(nullable = false, updatable = false)
+    private Instant changedAt;
 
-    @CreatedBy
-    @Column(name = "changed_by", updatable = false, length = 100)
+    @Column(updatable = false, length = 100)
     private String changedBy;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "reason_code", nullable = false)
+    @Column(nullable = false)
     private StatusReasonCode reasonCode;
 
-    @Column(name = "reason_details", length = 1000)
+    @Column(length = 1000)
     private String reasonDetails;
 }

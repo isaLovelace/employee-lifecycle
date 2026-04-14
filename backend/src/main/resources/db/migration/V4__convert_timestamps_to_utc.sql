@@ -1,0 +1,10 @@
+ALTER TABLE employees
+ALTER COLUMN created_at TYPE TIMESTAMP WITH TIME ZONE
+      USING created_at AT TIME ZONE 'UTC',
+ALTER COLUMN updated_at TYPE TIMESTAMP WITH TIME ZONE
+      USING updated_at AT TIME ZONE 'UTC';
+
+
+ALTER TABLE employee_status_history
+ALTER COLUMN changed_at TYPE TIMESTAMP WITH TIME ZONE
+      USING changed_at AT TIME ZONE 'UTC';

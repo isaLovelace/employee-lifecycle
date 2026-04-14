@@ -1,19 +1,7 @@
 package com.lovelace.backend.entity;
 
 import com.lovelace.backend.enums.EmployeeStatus;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EntityListeners;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
-import java.time.LocalDateTime;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -22,6 +10,8 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import java.time.Instant;
 
 /**
  * Entity class representing an Employee in the organization.
@@ -38,23 +28,22 @@ public class Employee {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
-  @Column(name = "first_name", nullable = false)
+  @Column(nullable = false)
   private String firstName;
 
-  @Column(name = "last_name", nullable = false)
+  @Column(nullable = false)
   private String lastName;
 
-  @Column(name = "email", unique = true)
+  @Column(unique = true)
   private String email;
 
-  @Column(name = "phone", length = 30)
+  @Column(length = 20)
   private String phone;
 
-  @Column(name = "address")
   private String address;
 
   @Enumerated(EnumType.STRING)
-  @Column(name ="status", nullable = false)
+  @Column(nullable = false)
   private EmployeeStatus status;
 
   @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -66,18 +55,18 @@ public class Employee {
   private Office office;
 
   @CreatedDate
-  @Column(name = "created_at", nullable = false, updatable = false)
-  private LocalDateTime createdAt;
+  @Column(nullable = false, updatable = false)
+  private Instant createdAt;
 
   @LastModifiedDate
-  @Column(name = "updatedAt", nullable = false)
-  private LocalDateTime updatedAt;
+  @Column(nullable = false)
+  private Instant updatedAt;
 
   @CreatedBy
-  @Column(name = "created_by", nullable = false, updatable = false, length = 100)
+  @Column(nullable = false, updatable = false, length = 100)
   private String createdBy;
 
   @LastModifiedBy
-  @Column(name = "updated_by", nullable = false, length = 100)
+  @Column(nullable = false, length = 100)
   private String updatedBy;
 }
