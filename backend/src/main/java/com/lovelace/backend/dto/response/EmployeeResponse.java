@@ -2,7 +2,8 @@ package com.lovelace.backend.dto.response;
 
 import com.lovelace.backend.enums.EmployeeStatus;
 import io.swagger.v3.oas.annotations.media.Schema;
-import java.time.LocalDateTime;
+
+import java.time.Instant;
 
 
 @Schema(description = "Data Transfer Object for Employee response.")
@@ -35,11 +36,11 @@ public record EmployeeResponse(
     @Schema(description = "The ID of the office where the employee is located", example = "1")
     Long officeId,
 
-    @Schema(description = "The timestamp when the employee record was created", example = "2024-01-01T12:00:00")
-    LocalDateTime createdAt,
+    @Schema(description = "The timestamp when the employee record was created", example = "2024-01-01T12:00:00Z")
+    Instant createdAt,
 
-    @Schema(description = "The timestamp when the employee record was last updated", example = "2024-01-02T15:30:00")
-    LocalDateTime updatedAt,
+    @Schema(description = "The timestamp when the employee record was last updated", example = "2024-01-02T15:30:00Z")
+    Instant updatedAt,
 
     @Schema(description = "The user who created the employee record", example = "admin")
     String createdBy,
