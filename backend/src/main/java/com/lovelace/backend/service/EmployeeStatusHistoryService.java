@@ -26,4 +26,14 @@ public class EmployeeStatusHistoryService {
 
         repository.save(statusHistory);
     }
+
+    void recordStatus(Employee employee, EmployeeStatus status, StatusReasonCode reasonCode) {
+        EmployeeStatusHistory statusHistory = new EmployeeStatusHistory();
+        statusHistory.setEmployee(employee);
+        statusHistory.setStatus(status);
+        statusHistory.setReasonCode(reasonCode);
+
+        repository.save(statusHistory);
+
+    }
 }

@@ -122,6 +122,15 @@ public class EmployeeService {
     repository.save(employee);
   }
 
+
+  public void updateFromProvisioning(final Employee employee, final String email) {
+    employee.setEmail(email);
+    employee.setStatus(EmployeeStatus.ACTIVE);
+    repository.save(employee);
+  }
+
+
+
   private Employee findByIdOrThrow(Long id) {
     return repository.findById(id)
         .orElseThrow(() -> new ResourceNotFoundException(ErrorCode.EMPLOYEE_NOT_FOUND));
@@ -138,5 +147,7 @@ public class EmployeeService {
       throw new DuplicatedResourceException(ErrorCode.DUPLICATED_EMAIL);
     }
   }
+
+
 
 }
