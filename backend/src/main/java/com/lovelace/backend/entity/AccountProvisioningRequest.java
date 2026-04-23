@@ -46,5 +46,5 @@ public class AccountProvisioningRequest {
     private String errorMessage;
 
     @Column(nullable = false)
-    private int retryCount = 0;
+    private int retryCount;
 }
