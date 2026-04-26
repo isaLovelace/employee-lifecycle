@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface AccountProvisioningRequestRepository extends JpaRepository<AccountProvisioningRequest,Long> {
+public interface AccountProvisioningRequestRepository extends JpaRepository<AccountProvisioningRequest, Long> {
 
-    List<AccountProvisioningRequest> findByStatus(ProvisioningStatus status);
+    List<AccountProvisioningRequest> findByStatusAndRetryCountLessThan(ProvisioningStatus status, int retryCount);
 }

@@ -9,7 +9,6 @@ import com.lovelace.backend.entity.Employee;
 import com.lovelace.backend.entity.Office;
 import com.lovelace.backend.enums.EmployeeStatus;
 import com.lovelace.backend.enums.ErrorCode;
-import com.lovelace.backend.exception.DuplicatedResourceException;
 import com.lovelace.backend.exception.ResourceNotFoundException;
 import com.lovelace.backend.mapper.EmployeeMapper;
 import com.lovelace.backend.repository.EmployeeRepository;
@@ -85,7 +84,7 @@ public class EmployeeService {
     employee.setStatus(EmployeeStatus.ONBOARDING);
     Employee savedEmployee = repository.save(employee);
 
-    employeeStatusHistoryService.recordInitialStatus(savedEmployee);
+    employeeStatusHistoryService.recordEmployeeHired(savedEmployee);
 
     return mapper.toResponse(savedEmployee);
   }
@@ -101,7 +100,7 @@ public class EmployeeService {
 
     Employee employee = findByIdOrThrow(id);
 
-    validateEmailIsUniqueIfPresent(request.email());
+
     setFieldIfPresentAndValid(request.departmentId(), departmentService::findByIdOrThrow, employee::setDepartment);
     setFieldIfPresentAndValid(request.officeId(), officeService::findByIdOrThrow, employee::setOffice);
 
@@ -142,11 +141,6 @@ public class EmployeeService {
         .ifPresent(setter);
   }
 
-  private void validateEmailIsUniqueIfPresent(String email) {
-    if (email != null && repository.existsByEmail(email)) {
-      throw new DuplicatedResourceException(ErrorCode.DUPLICATED_EMAIL);
-    }
-  }
 
 
 

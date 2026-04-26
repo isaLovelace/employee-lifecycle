@@ -17,17 +17,15 @@ public class EmployeeStatusHistoryService {
 
     private final EmployeeStatusHistoryRepository repository;
 
-    void recordInitialStatus(Employee employee) {
-
-        EmployeeStatusHistory statusHistory = new EmployeeStatusHistory();
-        statusHistory.setEmployee(employee);
-        statusHistory.setStatus(EmployeeStatus.ONBOARDING);
-        statusHistory.setReasonCode(StatusReasonCode.HIRED);
-
-        repository.save(statusHistory);
+    void recordEmployeeHired(Employee employee) {
+        recordStatus(employee,EmployeeStatus.ONBOARDING,StatusReasonCode.HIRED);
     }
 
-    void recordStatus(Employee employee, EmployeeStatus status, StatusReasonCode reasonCode) {
+    void recordProvisioningCompleted(Employee employee) {
+        recordStatus(employee,EmployeeStatus.ACTIVE,StatusReasonCode.PROVISIONING_COMPLETED);
+    }
+
+    void recordStatus(final Employee employee, final EmployeeStatus status, final StatusReasonCode reasonCode) {
         EmployeeStatusHistory statusHistory = new EmployeeStatusHistory();
         statusHistory.setEmployee(employee);
         statusHistory.setStatus(status);
