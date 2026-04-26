@@ -2,6 +2,7 @@ package com.lovelace.backend.entity;
 
 import com.lovelace.backend.enums.EmployeeStatus;
 import jakarta.persistence.*;
+
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -18,55 +19,55 @@ import java.time.Instant;
  */
 @Entity
 @Table(name = "employees")
-@EntityListeners(AuditingEntityListener .class)
+@EntityListeners(AuditingEntityListener.class)
 @Getter
 @Setter
 @NoArgsConstructor
 public class Employee {
 
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-  @Column(nullable = false)
-  private String firstName;
+    @Column(nullable = false)
+    private String firstName;
 
-  @Column(nullable = false)
-  private String lastName;
+    @Column(nullable = false)
+    private String lastName;
 
-  @Column(unique = true)
-  private String email;
+    @Column(unique = true)
+    private String email;
 
-  @Column(length = 20)
-  private String phone;
+    @Column(length = 20)
+    private String phone;
 
-  private String address;
+    private String address;
 
-  @Enumerated(EnumType.STRING)
-  @Column(nullable = false)
-  private EmployeeStatus status;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private EmployeeStatus status;
 
-  @ManyToOne(fetch = FetchType.LAZY, optional = false)
-  @JoinColumn(name = "department_id", nullable = false)
-  private Department department;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "department_id", nullable = false)
+    private Department department;
 
-  @ManyToOne(fetch = FetchType.LAZY, optional = false)
-  @JoinColumn(name = "office_id", nullable = false)
-  private Office office;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "office_id", nullable = false)
+    private Office office;
 
-  @CreatedDate
-  @Column(nullable = false, updatable = false)
-  private Instant createdAt;
+    @CreatedDate
+    @Column(nullable = false, updatable = false)
+    private Instant createdAt;
 
-  @LastModifiedDate
-  @Column(nullable = false)
-  private Instant updatedAt;
+    @LastModifiedDate
+    @Column(nullable = false)
+    private Instant updatedAt;
 
-  @CreatedBy
-  @Column(nullable = false, updatable = false, length = 100)
-  private String createdBy;
+    @CreatedBy
+    @Column(nullable = false, updatable = false, length = 100)
+    private String createdBy;
 
-  @LastModifiedBy
-  @Column(nullable = false, length = 100)
-  private String updatedBy;
+    @LastModifiedBy
+    @Column(nullable = false, length = 100)
+    private String updatedBy;
 }
