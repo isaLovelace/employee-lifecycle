@@ -38,7 +38,7 @@ public class OfficeService {
    * @return The found Office entity.
    * @throws ResourceNotFoundException if the office is not found.
    */
-  public Office findByIdOrThrow(Long id) {
+  public Office findByIdOrThrow(final Long id) {
     return repository.findById(id)
         .orElseThrow(() -> new ResourceNotFoundException(ErrorCode.OFFICE_NOT_FOUND));
   }

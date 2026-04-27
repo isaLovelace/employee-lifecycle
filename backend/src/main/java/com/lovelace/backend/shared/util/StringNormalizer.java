@@ -8,7 +8,7 @@ public final class StringNormalizer {
     private StringNormalizer() {
     }
 
-    public static String normalizeInput(String input) {
+    public static String normalizeInput(final String input) {
         return input == null ? null : input.strip();
     }
 

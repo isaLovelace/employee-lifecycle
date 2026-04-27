@@ -16,7 +16,7 @@ public class CompanyEmailGenerator {
 
     private final EmployeeRepository employeeRepository;
 
-    public String generateUniqueCompanyEmail(final Employee employee) {
+    String generateUniqueCompanyEmail(final Employee employee) {
         final String firstName = StringNormalizer.normalizeForEmail(employee.getFirstName());
         final String lastName = StringNormalizer.normalizeForEmail(employee.getLastName());
         final String baseEmail = firstName.charAt(0) + lastName;

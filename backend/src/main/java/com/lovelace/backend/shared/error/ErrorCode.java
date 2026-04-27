@@ -12,9 +12,7 @@ public enum ErrorCode {
 
   DEPARTMENT_NOT_FOUND("Department not found"),
   OFFICE_NOT_FOUND("Office not found"),
-  EMPLOYEE_NOT_FOUND("Employee not found"),
-
-  DUPLICATED_EMAIL("Email already in use");
+  EMPLOYEE_NOT_FOUND("Employee not found");
 
   private final String message;
 
