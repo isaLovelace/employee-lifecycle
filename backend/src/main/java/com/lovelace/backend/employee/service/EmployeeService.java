@@ -9,6 +9,7 @@ import com.lovelace.backend.department.entity.Department;
 import com.lovelace.backend.employee.entity.Employee;
 import com.lovelace.backend.office.entity.Office;
 import com.lovelace.backend.employee.enums.EmployeeStatus;
+import com.lovelace.backend.provisioning.service.AccountProvisioningRequestService;
 import com.lovelace.backend.shared.error.ErrorCode;
 import com.lovelace.backend.shared.exception.ResourceNotFoundException;
 import com.lovelace.backend.employee.mapper.EmployeeMapper;
@@ -35,6 +36,7 @@ public class EmployeeService {
 
   private final EmployeeRepository repository;
   private final EmployeeMapper mapper;
+  private final AccountProvisioningRequestService accountProvisioningRequestService;
   private final EmployeeStatusHistoryService employeeStatusHistoryService;
   private final DepartmentService departmentService;
   private final OfficeService officeService;
@@ -87,6 +89,7 @@ public class EmployeeService {
     employee.setStatus(EmployeeStatus.ONBOARDING);
     Employee savedEmployee = repository.save(employee);
 
+    accountProvisioningRequestService.registerProvisioningRequest(savedEmployee);
     employeeStatusHistoryService.recordEmployeeHired(savedEmployee);
 
     return mapper.toResponse(savedEmployee);
@@ -143,8 +146,5 @@ public class EmployeeService {
         .map(finder)
         .ifPresent(setter);
   }
-
-
-
 
 }
