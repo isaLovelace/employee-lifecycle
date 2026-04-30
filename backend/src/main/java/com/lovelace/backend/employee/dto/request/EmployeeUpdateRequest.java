@@ -16,11 +16,6 @@ public record EmployeeUpdateRequest(
     @NotBlankIfPresent (message = "Last name should not be empty or blank")
     String lastName,
 
-    @Schema(description = "The email address of the employee", example = "john.doe@company.com")
-    @NotBlankIfPresent (message = "Email should not be empty or blank")
-    @Email(message = "Email must be valid")
-    String email,
-
     @Schema(description = "The phone number of the employee", example = "1234567890")
     String phone,
 
