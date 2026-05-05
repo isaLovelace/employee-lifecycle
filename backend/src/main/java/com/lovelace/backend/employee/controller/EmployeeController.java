@@ -3,7 +3,8 @@ package com.lovelace.backend.employee.controller;
 import com.lovelace.backend.employee.dto.request.EmployeeCreateRequest;
 import com.lovelace.backend.employee.dto.request.EmployeeFilterRequest;
 import com.lovelace.backend.employee.dto.request.EmployeeUpdateRequest;
-import com.lovelace.backend.employee.dto.response.EmployeeResponse;
+import com.lovelace.backend.employee.dto.response.EmployeeCreatedResponse;
+import com.lovelace.backend.employee.dto.response.EmployeeFilterResponse;
 import com.lovelace.backend.shared.error.ErrorResponse;
 import com.lovelace.backend.employee.service.EmployeeService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -12,6 +13,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+
+import java.net.URI;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -24,6 +27,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 @RestController
 @RequestMapping("/api/v1/employees")
@@ -43,13 +47,13 @@ public class EmployeeController {
       content = @Content(schema = @Schema(implementation = ErrorResponse.class))
   )
   @GetMapping
-  public ResponseEntity<List<EmployeeResponse>> getFilteredEmployees(
+  public List<EmployeeFilterResponse> getFilteredEmployees(
       @Valid @ModelAttribute EmployeeFilterRequest employeeFilterRequest) {
-    return ResponseEntity.ok(service.searchEmployeesByFilter(employeeFilterRequest));
+    return service.searchEmployeesByFilter(employeeFilterRequest);
   }
 
   @Operation(summary = "Create a new employee")
-  @ApiResponse(responseCode = "200", description = "Successfully created a new employee")
+  @ApiResponse(responseCode = "201", description = "Successfully created a new employee")
   @ApiResponse(
       responseCode = "400",
       description = "Invalid employee data provided",
@@ -61,9 +65,19 @@ public class EmployeeController {
       content = @Content(schema = @Schema(implementation = ErrorResponse.class))
   )
   @PostMapping
-  public EmployeeResponse createEmployee(
-      @Valid @RequestBody EmployeeCreateRequest employeeCreateRequest) {
-    return service.createEmployee(employeeCreateRequest);
+  public ResponseEntity<EmployeeCreatedResponse> createEmployee(
+      @Valid @RequestBody EmployeeCreateRequest request) {
+
+    EmployeeCreatedResponse response = service.createEmployee(request);
+    URI location =  ServletUriComponentsBuilder
+            .fromCurrentRequest()
+            .path("/{id}")
+            .buildAndExpand(response.id())
+            .toUri();
+
+    return ResponseEntity
+            .created(location)
+            .body(response);
   }
 
   @Operation(summary = "Update an existing employee")
@@ -79,8 +93,8 @@ public class EmployeeController {
       content = @Content(schema = @Schema(implementation = ErrorResponse.class))
   )
   @PatchMapping("/{id}")
-  public EmployeeResponse updateEmployee(@PathVariable Long id,
-      @Valid @RequestBody EmployeeUpdateRequest employeeUpdateRequest) {
+  public EmployeeFilterResponse updateEmployee(@PathVariable Long id,
+                                               @Valid @RequestBody EmployeeUpdateRequest employeeUpdateRequest) {
     return service.updateEmployee(id, employeeUpdateRequest);
   }
 

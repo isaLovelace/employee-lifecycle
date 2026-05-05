@@ -7,6 +7,8 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+import java.time.LocalDate;
+
 @Schema(description = "Data Transfer Object for creating a new Employee.")
 public record EmployeeCreateRequest(
 
@@ -36,12 +38,20 @@ public record EmployeeCreateRequest(
         String address,
 
         @Schema(description = "The ID of the department the employee belongs to", example = "1")
-        @NotNull(message = "Department must be attributed to the employee")
+        @NotNull(message = "Department must be assigned to the employee")
         Long departmentId,
 
-        @Schema(description = "The ID of the office where the employee is located", example = "1")
-        @NotNull(message = "Office must be attributed to the employee")
-        Long officeId
+        @Schema(description = "The ID of the office where the employee is located", example = "2")
+        @NotNull(message = "Office must be assigned to the employee")
+        Long officeId,
+
+        @Schema(description = "The ID of the contract policy associated to the employee", example = "4")
+        @NotNull(message = "Contract policy must be assigned to the employee")
+        Long contractPolicyId,
+
+        @Schema(description = "The date that the contract starts", example = "2026-05-05")
+        @NotNull(message = "Contract start date must be specified")
+        LocalDate contractStartDate
 ) {
     private static final String PHONE_REGEX = "^[+]?\\d+$";
     private static final String NAME_REGEX = "^\\s*\\p{L}+([ '\\-]\\p{L}+)*\\s*$";

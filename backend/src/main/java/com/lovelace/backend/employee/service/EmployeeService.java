@@ -1,10 +1,12 @@
 package com.lovelace.backend.employee.service;
 
+import com.lovelace.backend.contract.service.EmployeeContractService;
 import com.lovelace.backend.department.service.DepartmentService;
 import com.lovelace.backend.employee.dto.request.EmployeeCreateRequest;
 import com.lovelace.backend.employee.dto.request.EmployeeFilterRequest;
 import com.lovelace.backend.employee.dto.request.EmployeeUpdateRequest;
-import com.lovelace.backend.employee.dto.response.EmployeeResponse;
+import com.lovelace.backend.employee.dto.response.EmployeeCreatedResponse;
+import com.lovelace.backend.employee.dto.response.EmployeeFilterResponse;
 import com.lovelace.backend.department.entity.Department;
 import com.lovelace.backend.employee.entity.Employee;
 import com.lovelace.backend.office.entity.Office;
@@ -40,6 +42,7 @@ public class EmployeeService {
   private final EmployeeStatusHistoryService employeeStatusHistoryService;
   private final DepartmentService departmentService;
   private final OfficeService officeService;
+  private final EmployeeContractService employeeContractService;
 
   /**
    * Builds dynamic employee search specification based on provided filter criteria.
@@ -51,7 +54,7 @@ public class EmployeeService {
    * returns null, meaning no WHERE conditions. Safe for .and() chaining.
    */
   @Transactional(readOnly = true)
-  public List<EmployeeResponse> searchEmployeesByFilter(final EmployeeFilterRequest employeeFilterRequest) {
+  public List<EmployeeFilterResponse> searchEmployeesByFilter(final EmployeeFilterRequest employeeFilterRequest) {
 
     // @deprecated Use Specification.unrestricted() instead when available
     // (Spring Data JPA 3.5.2+). Same effect, clearer semantics
@@ -69,7 +72,7 @@ public class EmployeeService {
     }
 
     return repository.findAll(spec).stream()
-        .map(mapper::toResponse)
+        .map(mapper::toFilterResponse)
         .toList();
   }
 
@@ -80,19 +83,15 @@ public class EmployeeService {
    * @return EmployeeResponse representing the created employee
    */
   @Transactional
-  public EmployeeResponse createEmployee(final EmployeeCreateRequest request) {
+  public EmployeeCreatedResponse createEmployee(final EmployeeCreateRequest request) {
 
-    Department department = departmentService.findByIdOrThrow(request.departmentId());
-    Office office = officeService.findByIdOrThrow(request.officeId());
+    final Employee savedEmployee = createOnboardingEmployee(request);
 
-    Employee employee = mapper.toNewEntity(request, department, office);
-    employee.setStatus(EmployeeStatus.ONBOARDING);
-    Employee savedEmployee = repository.save(employee);
-
-    accountProvisioningRequestService.registerProvisioningRequest(savedEmployee);
     employeeStatusHistoryService.recordEmployeeHired(savedEmployee);
+    accountProvisioningRequestService.registerProvisioningRequest(savedEmployee);
+    employeeContractService.recordEmployeeContract(savedEmployee, request.contractPolicyId(), request.contractStartDate());
 
-    return mapper.toResponse(savedEmployee);
+    return mapper.toCreatedResponse(savedEmployee);
   }
 
   /**
@@ -102,7 +101,7 @@ public class EmployeeService {
    * @param request EmployeeUpdateRequest containing updated data for the employee
    * @return EmployeeResponse representing the updated employee
    */
-  public EmployeeResponse updateEmployee(final Long id, final EmployeeUpdateRequest request) {
+  public EmployeeFilterResponse updateEmployee(final Long id, final EmployeeUpdateRequest request) {
 
     Employee employee = findByIdOrThrow(id);
 
@@ -112,7 +111,7 @@ public class EmployeeService {
 
     mapper.updateEmployee(request, employee);
 
-    return mapper.toResponse(repository.save(employee));
+    return mapper.toFilterResponse(repository.save(employee));
   }
 
   /**
@@ -134,7 +133,14 @@ public class EmployeeService {
     repository.save(employee);
   }
 
+  private Employee createOnboardingEmployee(final EmployeeCreateRequest request) {
+    Department department = departmentService.findByIdOrThrow(request.departmentId());
+    Office office = officeService.findByIdOrThrow(request.officeId());
 
+    Employee employee = mapper.toNewEntity(request, department, office);
+    employee.setStatus(EmployeeStatus.ONBOARDING);
+    return  repository.save(employee);
+  }
 
   private Employee findByIdOrThrow(Long id) {
     return repository.findById(id)
