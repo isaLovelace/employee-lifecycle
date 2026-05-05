@@ -12,8 +12,5 @@ import java.util.List;
  */
 @Repository
 public interface EmployeeRepository extends JpaRepository<Employee, Long>, JpaSpecificationExecutor<Employee> {
-
-  boolean existsByEmail(String email);
-
   List<Employee> findByEmailStartingWith (String baseEmail);
 }
