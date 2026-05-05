@@ -50,4 +50,16 @@ public class EmployeeStatusHistory {
 
     @Column(length = 1000)
     private String reasonDetails;
+
+    public static EmployeeStatusHistory create(
+            Employee employee,
+            EmployeeStatus status,
+            StatusReasonCode reasonCode
+    ) {
+        EmployeeStatusHistory history = new EmployeeStatusHistory();
+        history.employee = employee;
+        history.status = status;
+        history.reasonCode = reasonCode;
+        return history;
+    }
 }

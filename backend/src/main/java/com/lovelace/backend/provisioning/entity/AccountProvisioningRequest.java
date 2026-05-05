@@ -48,4 +48,12 @@ public class AccountProvisioningRequest {
 
     @Column(nullable = false)
     private int retryCount;
+
+    public static AccountProvisioningRequest pendingFor(Employee employee) {
+        AccountProvisioningRequest request = new AccountProvisioningRequest();
+        request.employee = employee;
+        request.status = ProvisioningStatus.PENDING;
+        request.retryCount = 0;
+        return request;
+    }
 }

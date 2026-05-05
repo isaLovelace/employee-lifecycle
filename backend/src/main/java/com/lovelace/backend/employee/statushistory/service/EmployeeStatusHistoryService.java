@@ -25,12 +25,8 @@ public class EmployeeStatusHistoryService {
         recordStatus(employee,EmployeeStatus.ONBOARDING,StatusReasonCode.HIRED);
     }
 
-    void recordStatus(final Employee employee, final EmployeeStatus status, final StatusReasonCode reasonCode) {
-        EmployeeStatusHistory statusHistory = new EmployeeStatusHistory();
-        statusHistory.setEmployee(employee);
-        statusHistory.setStatus(status);
-        statusHistory.setReasonCode(reasonCode);
-
+    private void recordStatus(final Employee employee, final EmployeeStatus status, final StatusReasonCode reasonCode) {
+        EmployeeStatusHistory statusHistory = EmployeeStatusHistory.create(employee,status,reasonCode);
         repository.save(statusHistory);
     }
 }

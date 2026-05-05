@@ -1,7 +1,9 @@
 package com.lovelace.backend.contract.entity;
 
+import com.lovelace.backend.contract.enums.ContractType;
 import com.lovelace.backend.employee.entity.Employee;
 import jakarta.persistence.*;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -21,13 +23,12 @@ import java.time.LocalDate;
 @Table(name = "employee_contracts")
 @EntityListeners(AuditingEntityListener.class)
 @Getter
-@Setter
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class EmployeeContract {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long Id;
+    private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "employee_id", nullable = false)
@@ -43,6 +44,8 @@ public class EmployeeContract {
     private LocalDate endDate;
 
     private Integer noticePeriodDays;
+
+    private boolean current;
 
     @Column(nullable = false)
     private boolean scheduledTermination = false;
@@ -62,4 +65,28 @@ public class EmployeeContract {
     @LastModifiedBy
     @Column(nullable = false, length = 100)
     private String updatedBy;
+
+    public static EmployeeContract createCurrent(
+            Employee employee,
+            ContractPolicy policy,
+            LocalDate startDate
+    ) {
+        EmployeeContract contract = new EmployeeContract();
+        contract.employee = employee;
+        contract.contractPolicy = policy;
+        contract.startDate = startDate;
+        contract.endDate = calculateEndDate(startDate, policy);
+        contract.noticePeriodDays = policy.getNoticePeriodDays();
+        contract.current = true;
+        return contract;
+    }
+
+    private static LocalDate calculateEndDate(LocalDate startDate, ContractPolicy policy) {
+        if (policy.getContractType() == ContractType.PERMANENT) {
+            return null;
+        }
+        return startDate.plusMonths(policy.getDurationMonths());
+    }
+
+
 }
