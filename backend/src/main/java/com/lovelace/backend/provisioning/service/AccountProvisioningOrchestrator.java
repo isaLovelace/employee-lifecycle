@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -20,14 +21,14 @@ public class AccountProvisioningOrchestrator {
     private final AccountProvisioningRequestRepository provisioningRepository;
     private final AccountProvisioningFailureHandler failureHandler;
 
-    public void processPendingBatch() {
+    public void processEligibleBatch() {
 
         log.info("Starting provisioning batch");
 
         final List<AccountProvisioningRequest> pendingRequests =
-                provisioningRepository.findByStatusAndRetryCountLessThan(ProvisioningStatus.PENDING, MAX_RETRIES);
+                provisioningRepository.findEligibleForProvisioning(ProvisioningStatus.PENDING, MAX_RETRIES, LocalDate.now());
 
-        log.info("Found {} pending provisioning requests", pendingRequests.size());
+        log.info("Found {} eligible provisioning requests", pendingRequests.size());
 
         pendingRequests.forEach(request -> {
             try {

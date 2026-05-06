@@ -15,6 +15,6 @@ public class AccountProvisioningJob {
 
     @Scheduled(fixedDelayString = "${provisioning.job.delay}")
     void runJob(){
-        provisioningOrchestrator.processPendingBatch();
+        provisioningOrchestrator.processEligibleBatch();
     }
 }
