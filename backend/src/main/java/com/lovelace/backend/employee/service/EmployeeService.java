@@ -1,11 +1,13 @@
 package com.lovelace.backend.employee.service;
 
+import com.lovelace.backend.contract.entity.EmployeeContract;
 import com.lovelace.backend.contract.service.EmployeeContractService;
 import com.lovelace.backend.department.service.DepartmentService;
 import com.lovelace.backend.employee.dto.request.EmployeeCreateRequest;
 import com.lovelace.backend.employee.dto.request.EmployeeFilterRequest;
 import com.lovelace.backend.employee.dto.request.EmployeeUpdateRequest;
 import com.lovelace.backend.employee.dto.response.EmployeeCreatedResponse;
+import com.lovelace.backend.employee.dto.response.EmployeeDetailsResponse;
 import com.lovelace.backend.employee.dto.response.EmployeeFilterResponse;
 import com.lovelace.backend.department.entity.Department;
 import com.lovelace.backend.employee.entity.Employee;
@@ -94,6 +96,13 @@ public class EmployeeService {
     return mapper.toCreatedResponse(savedEmployee);
   }
 
+  public EmployeeDetailsResponse getEmployeeDetails(final Long id) {
+    final Employee employee = findByIdOrThrow(id);
+    final EmployeeContract contract = employeeContractService.findCurrentByEmployeeOrThrown(employee);
+
+    return mapper.toDetailsResponse(employee,contract);
+  }
+
   /**
    * Updates an existing employee with the provided data.
    *
@@ -103,8 +112,7 @@ public class EmployeeService {
    */
   public EmployeeFilterResponse updateEmployee(final Long id, final EmployeeUpdateRequest request) {
 
-    Employee employee = findByIdOrThrow(id);
-
+    final Employee employee = findByIdOrThrow(id);
 
     setFieldIfPresentAndValid(request.departmentId(), departmentService::findByIdOrThrow, employee::setDepartment);
     setFieldIfPresentAndValid(request.officeId(), officeService::findByIdOrThrow, employee::setOffice);

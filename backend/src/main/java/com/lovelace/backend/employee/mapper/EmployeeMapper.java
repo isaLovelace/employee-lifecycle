@@ -1,10 +1,11 @@
 package com.lovelace.backend.employee.mapper;
 
+import com.lovelace.backend.contract.entity.EmployeeContract;
+import com.lovelace.backend.contract.mapper.EmployeeContractMapper;
 import com.lovelace.backend.department.entity.Department;
 import com.lovelace.backend.employee.dto.request.EmployeeCreateRequest;
 import com.lovelace.backend.employee.dto.request.EmployeeUpdateRequest;
-import com.lovelace.backend.employee.dto.response.EmployeeCreatedResponse;
-import com.lovelace.backend.employee.dto.response.EmployeeFilterResponse;
+import com.lovelace.backend.employee.dto.response.*;
 import com.lovelace.backend.employee.entity.Employee;
 import com.lovelace.backend.office.entity.Office;
 import org.mapstruct.*;
@@ -13,7 +14,10 @@ import org.mapstruct.*;
  * Maps Employee entities to use-case specific DTOs and vice versa.
  * Handles transformations for creation, search results, and response representations.
  */
-@Mapper(componentModel = "spring")
+@Mapper(
+        componentModel = "spring",
+        uses = EmployeeContractMapper.class
+)
 public interface EmployeeMapper {
 
     /**
@@ -55,7 +59,17 @@ public interface EmployeeMapper {
      */
     EmployeeCreatedResponse toCreatedResponse(final Employee employee);
 
+    @Mapping(target = "id", source = "employee.id")
+    @Mapping(target = "personalInfo", source = "employee")
+    @Mapping(target = "companyInfo", source = "employee")
+    @Mapping(target = "contractInfo", source = "contract")
+    EmployeeDetailsResponse toDetailsResponse(Employee employee, EmployeeContract contract);
 
+    EmployeePersonalInfoResponse toPersonalInfoResponse(Employee employee);
+
+    @Mapping(target = "departmentId", source = "department.id")
+    @Mapping(target = "officeId", source = "office.id")
+    EmployeeCompanyInfoResponse toCompanyInfoResponse(Employee employee);
 
     /**
      * Updates an existing Employee entity with values from an EmployeeUpdateRequest DTO.

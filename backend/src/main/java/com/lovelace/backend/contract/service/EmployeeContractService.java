@@ -4,6 +4,8 @@ import com.lovelace.backend.contract.entity.ContractPolicy;
 import com.lovelace.backend.contract.entity.EmployeeContract;
 import com.lovelace.backend.contract.repository.EmployeeContractRepository;
 import com.lovelace.backend.employee.entity.Employee;
+import com.lovelace.backend.shared.error.ErrorCode;
+import com.lovelace.backend.shared.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +23,12 @@ public class EmployeeContractService {
         EmployeeContract contract = EmployeeContract.createCurrent(employee,policy,startDate);
 
         repository.save(contract);
+    }
+
+    public EmployeeContract findCurrentByEmployeeOrThrown(final Employee employee) {
+       return repository.findCurrentByEmployee(employee)
+                .orElseThrow(() -> new ResourceNotFoundException(ErrorCode.EMPLOYEE_CONTRACT_NOT_FOUND));
+
     }
 
 }
