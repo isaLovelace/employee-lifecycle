@@ -13,7 +13,8 @@ public enum ErrorCode {
   DEPARTMENT_NOT_FOUND("Department not found"),
   OFFICE_NOT_FOUND("Office not found"),
   EMPLOYEE_NOT_FOUND("Employee not found"),
-  CONTRACT_POLICY_NOT_FOUND ("Contract policy not found");
+  CONTRACT_POLICY_NOT_FOUND ("Contract policy not found"),
+  EMPLOYEE_CONTRACT_NOT_FOUND("Employee contract not found");
 
   private final String message;
 

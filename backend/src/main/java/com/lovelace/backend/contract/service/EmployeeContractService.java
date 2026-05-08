@@ -25,10 +25,9 @@ public class EmployeeContractService {
         repository.save(contract);
     }
 
-    public EmployeeContract findCurrentByEmployeeOrThrown(final Employee employee) {
-       return repository.findCurrentByEmployee(employee)
+    public EmployeeContract findCurrentByEmployeeIdOrThrown(final Long employeeId) {
+       return repository.findCurrentByEmployeeId(employeeId)
                 .orElseThrow(() -> new ResourceNotFoundException(ErrorCode.EMPLOYEE_CONTRACT_NOT_FOUND));
-
     }
 
 }

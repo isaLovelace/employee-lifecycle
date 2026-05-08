@@ -96,9 +96,23 @@ public class EmployeeService {
     return mapper.toCreatedResponse(savedEmployee);
   }
 
+  /**
+   * Retrieves detailed information about an employee, including
+   * their current active contract information.
+   *
+   * <p>This operation is read-only and aggregates data from both
+   * the employee and employee contract domains to build the
+   * employee details response.</p>
+   *
+   * @param id the identifier of the employee
+   * @return a detailed response containing personal, company,
+   *         and current contract information
+   * @throws ResourceNotFoundException if the employee or current employee contract cannot be found
+   */
+  @Transactional(readOnly = true)
   public EmployeeDetailsResponse getEmployeeDetails(final Long id) {
     final Employee employee = findByIdOrThrow(id);
-    final EmployeeContract contract = employeeContractService.findCurrentByEmployeeOrThrown(employee);
+    final EmployeeContract contract = employeeContractService.findCurrentByEmployeeIdOrThrown(employee.getId());
 
     return mapper.toDetailsResponse(employee,contract);
   }
