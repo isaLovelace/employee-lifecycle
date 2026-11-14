@@ -14,6 +14,15 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+  @ExceptionHandler(UnknownQueryParametersException.class)
+  public ResponseEntity<ErrorResponse> handleUnknownQueryParameters(final UnknownQueryParametersException ex) {
+    final Map<String, Object> errors = new HashMap<>();
+    ex.getParameterNames().forEach(name -> errors.put(name, "Unknown query parameter"));
+
+    return ResponseEntity.status(ex.getStatus())
+        .body(new ErrorResponse(ex.getErrorCode(), errors));
+  }
+
   @ExceptionHandler(BaseAppException.class)
   public ResponseEntity<ErrorResponse> handleBaseException(final BaseAppException ex) {
 

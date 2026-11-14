@@ -1,4 +1,4 @@
-package com.lovelace.backend.provisioning.enums;
+package com.lovelace.backend.employee.statushistory.enums;
 
 public enum StatusReasonCode {
 

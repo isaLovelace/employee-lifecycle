@@ -24,6 +24,7 @@ import java.time.Instant;
 @NoArgsConstructor
 public class ContractPolicy {
 
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

@@ -2,7 +2,7 @@ package com.lovelace.backend.employee.statushistory.entity;
 
 import com.lovelace.backend.employee.entity.Employee;
 import com.lovelace.backend.employee.enums.EmployeeStatus;
-import com.lovelace.backend.provisioning.enums.StatusReasonCode;
+import com.lovelace.backend.employee.statushistory.enums.StatusReasonCode;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

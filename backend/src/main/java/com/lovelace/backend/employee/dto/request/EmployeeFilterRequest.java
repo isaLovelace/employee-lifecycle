@@ -10,15 +10,15 @@ import java.util.List;
 @Schema(description = "Data Transfer Object for filtering Employees based on status, office IDs, and department IDs.")
 public record EmployeeFilterRequest(
     @Schema(description = "List of employee statuses to filter by", example = "[\"ACTIVE\", \"INACTIVE\", \"TERMINATED\"]")
-    @Size(max = 100, message = "Maximum 100 statuses allowed")
+    @Size(min = 1, max = 100, message = "Provide between 1 and 100 statuses, or omit the parameter")
     List<@NotNull EmployeeStatus> statuses,
 
-    @Schema(description = "List of office IDs to filter by", example = "[1, 2, 3]")
-    @Size(max = 100, message = "Maximum 100 office IDs allowed")
+    @Schema(description = "List of positive office IDs to filter by. Nonexistent IDs match no employees and do not cause a 404 response.", example = "[1, 2, 3]")
+    @Size(min = 1, max = 100, message = "Provide between 1 and 100 office IDs, or omit the parameter")
     List<@NotNull @Positive Long> officeIds,
 
-    @Schema(description = "List of department IDs to filter by", example = "[1, 2, 3]")
-    @Size(max = 100, message = "Maximum 100 department IDs allowed")
+    @Schema(description = "List of positive department IDs to filter by. Nonexistent IDs match no employees and do not cause a 404 response.", example = "[1, 2, 3]")
+    @Size(min = 1, max = 100, message = "Provide between 1 and 100 department IDs, or omit the parameter")
     List<@NotNull @Positive Long> departmentIds) {
 
 }

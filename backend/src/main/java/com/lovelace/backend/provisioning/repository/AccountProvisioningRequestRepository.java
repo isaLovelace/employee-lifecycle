@@ -25,5 +25,5 @@ public interface AccountProvisioningRequestRepository extends JpaRepository<Acco
                   and contract.current = true
                   and contract.startDate <= :today
             """)
-    List<AccountProvisioningRequest> findEligibleForProvisioning(ProvisioningStatus status, int maxRetryCount, LocalDate today);
+    List<AccountProvisioningRequest> findEligibleForProvisioning(ProvisioningStatus status, int maxRetryCount, LocalDate today); // remover parametro de status deve ser sempre onboarding
 }

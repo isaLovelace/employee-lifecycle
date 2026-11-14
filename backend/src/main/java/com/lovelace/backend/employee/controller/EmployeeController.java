@@ -7,6 +7,7 @@ import com.lovelace.backend.employee.dto.response.EmployeeCreatedResponse;
 import com.lovelace.backend.employee.dto.response.EmployeeDetailsResponse;
 import com.lovelace.backend.employee.dto.response.EmployeeFilterResponse;
 import com.lovelace.backend.shared.error.ErrorResponse;
+import com.lovelace.backend.shared.validation.QueryParameterValidator;
 import com.lovelace.backend.employee.service.EmployeeService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -14,9 +15,14 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
 
 import java.net.URI;
+import java.lang.reflect.RecordComponent;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -37,12 +43,37 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 @Tag(name = "Employee management", description = "Operations for managing employees")
 public class EmployeeController {
 
+
+    private static final Set<String> SEARCH_QUERY_PARAMETERS =
+            Arrays.stream(EmployeeFilterRequest.class.getRecordComponents())
+                    .map(RecordComponent::getName)
+                    .collect(Collectors.toUnmodifiableSet());
+
     private final EmployeeService service;
+    private final QueryParameterValidator queryParameterValidator;
 
     @Operation(
             summary = "Get employees by filter criteria",
-            description = "Filters are optional. Each filter list can contain up to 100 items.")
-    @ApiResponse(responseCode = "200", description = "Successfully retrieved list of employees matching the filter criteria")
+            description = """
+                    Filters are optional. When provided, each filter list must contain between 1 and 100 items.
+                    Blank filter parameters are rejected. Values within a filter are combined with OR;
+                    different filters are combined with AND.
+
+                    Only statuses, officeIds and departmentIds are accepted as query parameter names.
+                    Names are case-sensitive. Unknown names (for example, officeId) return HTTP 400
+                    with INVALID_REQUEST and an error for each unknown parameter in details.
+
+                    All three filters accept repeated query parameters or a single comma-separated value.
+                    For example, statuses=ACTIVE&statuses=ONBOARDING is equivalent to statuses=ACTIVE,ONBOARDING.
+                    Likewise, officeIds=1&officeIds=2 is equivalent to officeIds=1,2, and
+                    departmentIds=3&departmentIds=4 is equivalent to departmentIds=3,4.
+
+                    Office and department IDs do not need to exist to be valid search criteria.
+                    IDs that do not exist simply match no employees.
+                    If no employees match the supplied filters, the endpoint returns HTTP 200
+                    with an empty array ([])
+                    """)
+    @ApiResponse(responseCode = "200", description = "Matching employees, or an empty array ([]) when no employees match")
     @ApiResponse(
             responseCode = "400",
             description = "Invalid filter criteria provided",
@@ -50,7 +81,10 @@ public class EmployeeController {
     )
     @GetMapping
     public List<EmployeeFilterResponse> getFilteredEmployees(
-            @Valid @ModelAttribute EmployeeFilterRequest employeeFilterRequest) {
+            @Valid @ModelAttribute EmployeeFilterRequest employeeFilterRequest,
+            HttpServletRequest request) {
+
+        queryParameterValidator.validate(request, SEARCH_QUERY_PARAMETERS);
         return service.searchEmployeesByFilter(employeeFilterRequest);
     }
 
