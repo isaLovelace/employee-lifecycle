@@ -7,8 +7,7 @@ rules, not a broad HR system. Do not add features outside the functional specifi
 
 ## Stack
 
-- Backend: Java, Spring Boot, Spring Data JPA, Flyway, PostgreSQL 16, MapStruct, Lombok, springdoc.
-  Target after the migration in progress: Spring Boot 4.1 and Java 25.
+- Backend: Java 25, Spring Boot 4.1, Spring Data JPA, Flyway, PostgreSQL 16, MapStruct, Lombok, springdoc.
 - Frontend: Angular 17. Built with AI assistance and reviewed by the author.
 - Backend code lives in `backend/src/main/java/com/lovelace/backend/`, organised by feature:
   `employee`, `contract`, `provisioning` (account setup), `department`, `office`, `config`, `shared`.
