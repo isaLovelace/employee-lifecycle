@@ -25,6 +25,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -81,7 +82,7 @@ public class EmployeeController {
     )
     @GetMapping
     public List<EmployeeFilterResponse> getFilteredEmployees(
-            @Valid @ModelAttribute EmployeeFilterRequest employeeFilterRequest,
+            @Valid @ModelAttribute @ParameterObject EmployeeFilterRequest employeeFilterRequest,
             HttpServletRequest request) {
 
         queryParameterValidator.validate(request, SEARCH_QUERY_PARAMETERS);
