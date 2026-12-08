@@ -60,7 +60,7 @@ A change is done only when its tests exist and pass.
 
 - One branch per task, small commits.
 - Message format: `type(scope): message`, for example `fix(provisioning): only activate ONBOARDING employees (T-02)`.
-  Types: feat, fix, test, refactor, chore, docs. Reference the T-xx or B-xx id when there is one.
+  Types: feat, fix, test, refactor, chore, docs, ci, style. Reference the T-xx or B-xx id when there is one.
 
 ## Where the decisions live
 
