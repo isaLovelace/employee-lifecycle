@@ -1,9 +1,9 @@
 services:
   db:
     image: postgres:16
-    container_name: employee-management-postgres
+    container_name: employee-lifecycle-postgres
     environment:
-      POSTGRES_DB: employee_management_system
+      POSTGRES_DB: employee_lifecycle
       POSTGRES_USER: ${DB_USERNAME:-postgres}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
     ports:
