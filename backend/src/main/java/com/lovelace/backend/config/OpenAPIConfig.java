@@ -11,10 +11,10 @@ import org.springframework.context.annotation.Configuration;
 public class OpenAPIConfig {
 
   @Bean
-  public OpenAPI employeeManagementAPI() {
+  public OpenAPI employeeLifecycleAPI() {
     return new OpenAPI()
         .info(new Info()
-            .title("Employee Management API")
+            .title("Employee Lifecycle API")
             .version("1.0.0")
             .description("REST API for managing employees"))
         .servers(List.of(

@@ -41,7 +41,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 @RestController
 @RequestMapping("/api/v1/employees")
 @RequiredArgsConstructor
-@Tag(name = "Employee management", description = "Operations for managing employees")
+@Tag(name = "Employee lifecycle", description = "Operations for managing employees")
 public class EmployeeController {
 
 
