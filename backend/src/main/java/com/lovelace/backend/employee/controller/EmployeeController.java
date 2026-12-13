@@ -91,7 +91,7 @@ public class EmployeeController {
 
     @Operation(summary = "Create a new employee",
             description = """
-                    Creates a new employee in ONBOARDING status,registers the status history, the initial contract, 
+                    Creates a new employee in ONBOARDING status,registers the status history, the initial contract,
                     provisioning request,and returns the created resource location.
                     """)
     @ApiResponse(responseCode = "201", description = "Successfully created a new employee")
